@@ -35,6 +35,10 @@ const publications = defineCollection({
     tags: z.array(z.string()).default([]),
     teaser: z.string().optional(), // image basename in src/assets/**
     award: z.string().optional(),
+    // Line of work on /research (and the CV's Research Experience themes).
+    theme: z
+      .enum(["action-tokenization", "shared-autonomy", "rl-robotics", "other"])
+      .default("other"),
     selected: z.boolean().default(false), // surfaces on the homepage
   }),
 });
@@ -43,7 +47,7 @@ const projects = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
   schema: z.object({
     title: z.string(),
-    summary: z.string(),
+    summary: z.string().optional(),
     year: z.number(),
     cover: z.string().optional(), // teaser image (path relative to src/assets)
     teaserVideo: z.string().optional(), // "/media/..." file OR a YouTube/Vimeo URL

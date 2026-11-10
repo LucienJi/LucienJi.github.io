@@ -8,7 +8,7 @@
  * and back, exactly once each, to keep the home calm and uncluttered.
  *
  * Sequence:
- *   Hero  →  §01 Selected Research  →  "Two ways of seeing" bridge  →
+ *   Hero  →  §01 Selected Research  →
  *   one full-bleed divider  →  §02 Selected Photographs (scroll-snap strip)  →
  *   §03 About  →  (Colophon, from BaseLayout)
  *
@@ -23,7 +23,6 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import Hero from "@components/Hero.astro";
 import SectionMarker from "@components/SectionMarker.astro";
 import PaperCard from "@components/PaperCard.astro";
-import TwoWaysOfSeeing from "@components/TwoWaysOfSeeing.astro";
 import FullBleedDivider from "@components/FullBleedDivider.astro";
 import PhotoPlate from "@components/PhotoPlate.astro";
 import ContactBlock from "@components/ContactBlock.astro";
@@ -86,18 +85,6 @@ const STRIP_SIZES = "(min-width: 768px) 420px, 78vw";
       </section>
     )
   }
-
-  <div class="section bridge">
-    <TwoWaysOfSeeing
-      figure="projects/know-your-camera/teaser.jpg"
-      figureAlt="A simulated robot arm reaches for a green cube on a table, surrounded by a dense cloud of red and green wireframe camera-view frustums radiating from many angles."
-      figureCaption="Fig. 01 — Camera-pose conditioning"
-      photo="photography/city/city-06.jpg"
-      photoAlt="A large white-and-red tiered palace complex stands on a hillside under a dramatic sky of dark clouds and a bright cumulus formation, with a flock of birds flying across the foreground, a paved plaza with a metal railing and parked cars below, a snow-capped mountain to the left, and a person in a dark fur-trimmed coat and hat walking across the square in the foreground."
-      photoCaption="2024"
-      line="Two ways of seeing the same world — the same close attention to how it actually behaves."
-    />
-  </div>
 
   <FullBleedDivider
     src="photography/city/city-14.jpg"
@@ -182,13 +169,6 @@ const STRIP_SIZES = "(min-width: 768px) 420px, 78vw";
   }
   .papers > li > :global(.card) {
     height: 100%;
-  }
-
-  /* ---------- Bridge "Two ways of seeing" ---------- */
-  /* TwoWaysOfSeeing owns its own wide measure + gutter; this wrapper only carries
-     the section's vertical rhythm. */
-  .bridge {
-    /* spacing only — width handled inside the component */
   }
 
   /* ---------- §02 — Selected Photographs (full-bleed scroll-snap strip) ---------- */

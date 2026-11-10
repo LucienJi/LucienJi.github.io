@@ -13,10 +13,15 @@
 %  TOGGLES (privacy / variants) — flip these two lines:
 %    \showphonetrue   -> \showphonefalse  hides the phone number (use for the
 %                        PUBLIC web copy that is hosted on the site).
+%                        `make apply` builds Jingtian_Ji_CV.pdf with the phone
+%                        from the git-ignored private.tex instead.
 %    \showphotofalse  (reserved; no photo used here — kept for future variants)
 %
-%  Build engine: pdfLaTeX (TeX Live). Requires: fontawesome5, titlesec,
-%  enumitem, microtype, hyperref, geometry — all in a standard TeX Live install.
+%  ATS NOTE: the header and section text are plain text on purpose (no icon
+%  glyphs) so applicant-tracking systems extract clean contact details.
+%
+%  Build engine: pdfLaTeX (TeX Live). Requires: titlesec, enumitem, microtype,
+%  hyperref, geometry — all in a standard TeX Live install.
 %==============================================================================
 \documentclass[10pt,letterpaper]{article}
 
@@ -32,12 +37,13 @@
 
 % ---- Utilities ---------------------------------------------------------------
 \usepackage{xcolor}
-\usepackage{fontawesome5}         % \faPhone*, \faEnvelope*, \faGithub, \faGlobe …
 \usepackage{enumitem}             % tight lists
 \usepackage{titlesec}             % small-caps section headers with a rule
 \usepackage[tracking=true]{microtype}   % lets us letter-space the name (\textls)
-\usepackage[hidelinks]{hyperref}  % clickable, but printed in plain black
+\usepackage{hyperref}             % clickable links, shown in a dark blue
+\definecolor{linkblue}{HTML}{1F4E9C}
 \hypersetup{
+  colorlinks=true, urlcolor=linkblue, linkcolor=linkblue,
   pdfauthor={Jingtian Ji},
   pdftitle={Jingtian Ji — Curriculum Vitae},
   pdfsubject={Curriculum Vitae},
@@ -50,123 +56,132 @@
                   label=\textbullet}
 
 % ---- Section header: SMALL CAPS + full-width rule underneath ----------------
+% (Latin Modern has no bold small caps, so headers are plain bold.)
 \titleformat{\section}
-  {\normalsize\bfseries\scshape}{}{0em}{}[{\vspace{1pt}\titlerule[0.6pt]}]
+  {\normalsize\bfseries}{}{0em}{}[{\vspace{1pt}\titlerule[0.6pt]}]
 \titlespacing*{\section}{0pt}{6pt}{3pt}
 
 % ---- Helper macros -----------------------------------------------------------
 % A row whose second argument is flush right (used for dated entries).
-\newcommand{\daterow}[2]{\noindent#1\hfill#2\par}
+\newcommand{\daterow}[2]{\noindent#1\hspace{1.5em plus 1fill}#2\par}
 % Your name, bold — highlight yourself in author lists.
 \newcommand{\me}{\textbf{Jingtian Ji}}
-% Equal-contribution marker (explained once under the Publications header).
-\newcommand{\eq}{$^{*}$}
+% Equal-contribution marker (explained once under the Research header).
+\newcommand{\eq}{\textsuperscript{*}}   % text superscript: extracts as a plain ASCII *
+% Research theme heading inside Research (name only, no overview text).
+\newcommand{\theme}[1]{\par\vspace{4pt}\noindent\textbf{#1}\par}
 % Separator for the contact line.
 \newcommand{\cvsep}{\enspace\textbullet\enspace}
 
 % ---- Privacy / variant toggles ----------------------------------------------
 \newif\ifshowphone
 \showphonefalse  % <- public web copy hides the phone; \showphonetrue for private/application builds
+\newcommand{\cvphone}{}
+% Application build (`make apply`) defines \cvapply and reads private.tex, which
+% sets \showphonetrue and the real number. private.tex is git-ignored, so the
+% number never enters this public repo (template: private.tex.example).
+\ifdefined\cvapply \input{private.tex}\fi
 
 %==============================================================================
 \begin{document}
 
 % =========================== HEADER ==========================================
+% No letter-spacing on the name: tracked text can extract as "J i n g t i a n".
 \begin{center}
-  {\Huge\scshape\textls[120]{Jingtian Ji}}\\[5pt]
+  {\Huge\scshape Jingtian Ji}\\[5pt]
   \small
-  % --- line 1: email + phone ---
-  \faEnvelope~\href{mailto:jijingtian@ttic.edu}{jijingtian@ttic.edu}%
-  % Phone is hidden on the public copy (\showphonefalse) and the real number is
-  % kept OUT of this public repo. For a private/application build, type your
-  % number below and set \showphonetrue above.
-  \ifshowphone \cvsep \faPhone~(+1)~XXX-XXX-XXXX\fi
-  \\[3pt]
-  % --- line 2: website + scholar + github ---
-  \faGlobe~\href{https://lucienji.github.io}{lucienji.github.io}%
+  % --- contact line: every item is a clickable link ---
+  Chicago, IL%
   \cvsep
-  \faUserGraduate~\href{https://scholar.google.com/citations?user=DeQM4Z4AAAAJ&hl=en}{Google Scholar}%
+  \href{mailto:jijingtian@ttic.edu}{jijingtian@ttic.edu}%
+  \ifshowphone \cvsep \cvphone\fi
   \cvsep
-  \faGithub~\href{https://github.com/LucienJi}{github.com/LucienJi}
+  \href{https://lucienji.github.io}{lucienji.github.io}%
+  \cvsep
+  \href{https://scholar.google.com/citations?user=DeQM4Z4AAAAJ&hl=en}{Google Scholar}%
+  \cvsep
+  \href{https://github.com/LucienJi}{GitHub}
 \end{center}
 
 % =========================== EDUCATION =======================================
+% Earlier degrees are one line each (full months are on the website timeline).
 \section{Education}
 
-\daterow{\textbf{Toyota Technological Institute at Chicago (TTIC)} \textbullet\ Chicago, IL, USA}{Sep.\ 2024 -- Present}
-\textit{Ph.D.\ Student, Computer Science (Robotics)} \textbullet\ Advisor: Prof.\ Matthew R.\ Walter
+\daterow{\textbf{Toyota Technological Institute at Chicago (TTIC)} \textbullet\ Ph.D., Computer Science}{Sep.\ 2024 -- Expected 2029}
+Advisor: \mbox{Prof.\ Matthew R.\ Walter} \textbullet\ Robot Intelligence through Perception Lab (RIPL) \textbullet\ Chicago, IL
 \vspace{2pt}
 
-\daterow{\textbf{Shanghai Jiao Tong University} \textbullet\ Shanghai, China}{Sep.\ 2022 -- Mar.\ 2024}
-\textit{M.\,Eng.\ Electronic and Information Engineering} \textbullet\ GPA: 3.96/4.00
-\vspace{2pt}
+\daterow{\textbf{Shanghai Jiao Tong University} \textbullet\ M.\,Eng., Electronic and Information Eng.\ \textbullet\ GPA 3.96/4.00}{2022 -- 2024}
+\daterow{\textbf{École Polytechnique} \textbullet\ Diplôme d'Ingénieur (M.\,Eng.), Computer Science \textbullet\ GPA 3.81/4.00}{2020 -- 2022}
+\daterow{\textbf{Shanghai Jiao Tong University} \textbullet\ B.\,Eng., Information Engineering \textbullet\ GPA 3.93/4.30 \textbullet\ Rank 1/12}{2017 -- 2020}
 
-\daterow{\textbf{École Polytechnique} \textbullet\ Palaiseau, France}{Mar.\ 2020 -- Sep.\ 2022}
-\textit{Diplôme d'Ingénieur (M.\,Eng.)\ in Computer Science} \textbullet\ GPA: 3.81/4.00
-\vspace{2pt}
+% =========================== RESEARCH ========================================
+% Research and publications in one section (user, 2026-10-27), grouped by line
+% of work to match /research on the site. Each theme is a bold heading
+% and its papers as bullets (no project without a paper, no overview text).
+% Qualitative on purpose: no result numbers. \me = your name in bold,
+% \eq = equal contribution. Copy one \item block to add a paper.
+\section{Research}
 
-\daterow{\textbf{Shanghai Jiao Tong University} \textbullet\ Shanghai, China}{Sep.\ 2017 -- Mar.\ 2020}
-\textit{B.\,Eng.\ Information Engineering} \textbullet\ GPA: 3.93/4.30 \textbullet\ Rank: 1/12
-\vspace{2pt}
-
-\daterow{\textbf{Jingcai High School} \textbullet\ Shanghai, China}{Sep.\ 2015 -- Jun.\ 2017}
-
-% =========================== PUBLICATIONS ====================================
-% Newest first. \me = your name in bold, \eq = equal contribution. Copy one
-% \item block to add a paper.
-\section{Publications}
-{\small $^{*}$\,Equal contribution.}
+\theme{Action Tokenization for Robot Policies}
 \begin{itemize}
-  \item \me, Xuefeng Liu, Matthew R.\ Walter, ``Compose Your Oracles: Off Policy Improvement with Aggregated Guidance,'' \textit{Conference on Neural Information Processing Systems (NeurIPS)}, 2026. \href{https://github.com/LucienJi/OPI}{Code}.
+  \item Haoran Chen\eq, \me\eq, Samuel Wheeler, Kaylene Caswell Stocking, Matthew R.\ Walter, ``Beyond Reconstruction: What Matters in Action Tokenization for Robot Policies?'' \textit{under review at ICLR 2027}. \href{https://arxiv.org/abs/2610.09170}{arXiv:2610.09170}~\textbullet~\href{https://ripl.github.io/action-tokenization-web/proact/}{Project}.
 
-  \item Haoran Chen\eq, \me\eq, Samuel Wheeler, Kaylene Caswell Stocking, Matthew R.\ Walter, ``Beyond Reconstruction: What Matters in Action Tokenization for Robot Policies?'' \textit{Under review at the International Conference on Learning Representations (ICLR)}, 2027. \href{https://arxiv.org/abs/2610.09170}{arXiv:2610.09170}.
+  \item Haoran Chen\eq, \me\eq, Samuel Wheeler, Kaylene Caswell Stocking, Matthew R.\ Walter, ``CAP: Codebook-Aligned Prediction for Tokenized Robot Policies,'' \textit{under review at ICRA 2027}. \href{https://arxiv.org/abs/2610.09178}{arXiv:2610.09178}~\textbullet~\href{https://ripl.github.io/action-tokenization-web/cap/}{Project}.
+\end{itemize}
 
-  \item Haoran Chen\eq, \me\eq, Samuel Wheeler, Kaylene Caswell Stocking, Matthew R.\ Walter, ``CAP: Codebook-Aligned Prediction for Tokenized Robot Policies,'' \textit{Under review at the IEEE International Conference on Robotics and Automation (ICRA)}, 2027. \href{https://arxiv.org/abs/2610.09178}{arXiv:2610.09178}.
+\theme{Shared Autonomy}
+\begin{itemize}
+  \item Luzhe Sun, \me, Xiangshan Tan, Matthew R.\ Walter, ``FlashBack: Consistency Model-Accelerated Shared Autonomy,'' \textit{CoRL 2025}. \href{https://arxiv.org/abs/2505.16892}{arXiv:2505.16892}~\textbullet~\href{https://ripl.github.io/CSA-website/}{Project}~\textbullet~\href{https://github.com/ripl/FlashBackSharedAutonomy}{Code}.
 
-  \item Luzhe Sun\eq, \me\eq, Haoran Chen, Jiawei Zhou, Matthew R.\ Walter, ``Flow-based Policy Adaptation without Policy Updates,'' \textit{arXiv preprint} \href{https://arxiv.org/abs/2606.06461}{arXiv:2606.06461}, 2026.
+  \item Luzhe Sun\eq, \me\eq, Haoran Chen, Jiawei Zhou, Matthew R.\ Walter, ``Flow-based Policy Adaptation without Policy Updates,'' \textit{arXiv preprint, 2026}. \href{https://arxiv.org/abs/2606.06461}{arXiv:2606.06461}~\textbullet~\href{https://ripl.github.io/GLOVES_web/}{Project}.
+\end{itemize}
 
-  \item Tianchong Jiang, \me, Xiangshan Tan, Jiading Fang, Anand Bhattad, Vitor Guizilini, Matthew R.\ Walter, ``Do You Know Where Your Camera Is? View-Invariant Policy Learning with Camera Conditioning,'' \textit{IEEE International Conference on Robotics and Automation (ICRA)}, 2026. \textbf{Best Paper Award on Robot Learning.} \href{https://arxiv.org/abs/2510.02268}{arXiv:2510.02268}.
+\theme{Reinforcement Learning for Robotics}
+\begin{itemize}
+  \item \me, Xuefeng Liu, Matthew R.\ Walter, ``Compose Your Oracles: Off Policy Improvement with Aggregated Guidance,'' \textit{NeurIPS 2026}. \href{https://github.com/LucienJi/OPI}{Code}.
 
-  \item Xiangshan Tan, \me, Tianchong Jiang, Pedro Lopes, Matthew R.\ Walter, ``HapCompass: A Rotational Haptic Device for Contact-Rich Robotic Teleoperation,'' \textit{IEEE International Conference on Robotics and Automation (ICRA)}, 2026. \href{https://arxiv.org/abs/2603.30042}{arXiv:2603.30042}.
+  \item \me, Buqing Nie, Yue Gao, ``DAGA: Dynamics Aware Reinforcement Learning With Graph-Based Rapid Adaptation,'' \textit{IEEE RA-L 2023}. \href{https://doi.org/10.1109/LRA.2023.3249632}{doi:10.1109/LRA.2023.3249632}.
 
-  \item Luzhe Sun, \me, Xiangshan Tan, Matthew R.\ Walter, ``FlashBack: Consistency Model--Accelerated Shared Autonomy,'' \textit{Conference on Robot Learning (CoRL)}, 2025. \href{https://arxiv.org/abs/2505.16892}{arXiv:2505.16892}.
+  \item Buqing Nie, \me, Yangqing Fu, Yue Gao, ``Improve Robustness of Reinforcement Learning against Observation Perturbations via $\ell_\infty$ Lipschitz Policy Networks,'' \textit{AAAI 2024}. \href{https://doi.org/10.1609/aaai.v38i13.29360}{doi:10.1609/aaai.v38i13.29360}.
 
-  \item Aakaash Narayanan, Jose Berlioz, Kit Danison-Fieldhouse, Kyle Hazelwood, Maira Khan, Jason St.\ John, Nhan Tran, Andrew Whitbeck, \me, Matthew R.\ Walter, ``Surrogate Model for Third-Integer Resonance Extraction at the Fermilab Delivery Ring,'' \textit{North American Particle Accelerator Conference (NAPAC)}, 2025. \href{https://doi.org/10.18429/JACoW-NAPAC2025-MOP089}{doi:10.18429/JACoW-NAPAC2025-MOP089}.
+  \item Andrew Whitbeck, Jose Berlioz, Kit Danison-Fieldhouse, Kyle Hazelwood, Maira Khan, Jovan Mitrevski, Aakaash Narayanan, Jason St.\ John, Nhan Tran, \me, Matthew R.\ Walter, ``Fast Adaptive Neural Control of Resonant Extraction at Fermilab,'' \textit{NAPAC 2025}. \href{https://doi.org/10.18429/JACoW-NAPAC2025-MOP039}{doi:10.18429/JACoW-NAPAC2025-MOP039}.
+\end{itemize}
 
-  \item Andrew Whitbeck, Jose Berlioz, Kit Danison-Fieldhouse, Kyle Hazelwood, Maira Khan, Jovan Mitrevski, Aakaash Narayanan, Jason St.\ John, Nhan Tran, \me, Matthew R.\ Walter, ``Fast Adaptive Neural Control of Resonant Extraction at Fermilab,'' \textit{North American Particle Accelerator Conference (NAPAC)}, 2025. \href{https://arxiv.org/abs/2511.19099}{arXiv:2511.19099}.
+% =========================== OTHER PROJECTS ==================================
+% Papers outside the three lines above, published first.
+\section{Other Projects}
+\begin{itemize}
+  \item Tianchong Jiang, \me, Xiangshan Tan, Jiading Fang, Anand Bhattad, Vitor Guizilini, Matthew R.\ Walter, ``Do You Know Where Your Camera Is? View-Invariant Policy Learning with Camera Conditioning,'' \textit{ICRA 2026}. \textbf{Best Paper Award on Robot Learning.} \href{https://arxiv.org/abs/2510.02268}{arXiv:2510.02268}~\textbullet~\href{https://ripl.github.io/know_your_camera/}{Project}~\textbullet~\href{https://github.com/ripl/CamPoseOpensource}{Code}.
 
-  \item Jianming Ma, \me, Yue Gao, ``Adversarial Constrained Policy Optimization: Improving Constrained Reinforcement Learning by Adapting Budgets,'' \textit{arXiv preprint} \href{https://arxiv.org/abs/2410.20786}{arXiv:2410.20786}, 2024.
+  \item Xiangshan Tan, \me, Tianchong Jiang, Pedro Lopes, Matthew R.\ Walter, ``HapCompass: A Rotational Haptic Device for Contact-Rich Robotic Teleoperation,'' \textit{ICRA 2026}. \href{https://arxiv.org/abs/2603.30042}{arXiv:2603.30042}~\textbullet~\href{https://ripl.github.io/HapCompass/}{Project}~\textbullet~\href{https://github.com/ripl/HapCompass}{Code}.
 
-  \item Buqing Nie, \me, Yangqing Fu, Yue Gao, ``Improve Robustness of Reinforcement Learning against Observation Perturbations via $\ell_\infty$ Lipschitz Policy Networks,'' \textit{Proceedings of the 38th AAAI Conference on Artificial Intelligence (AAAI-24)}, vol.\ 38(13), pp.\ 14457--14465, 2024.
-
-  \item \me, Buqing Nie, Yue Gao, ``DAGA: Dynamics-Aware Reinforcement Learning with Graph-Based Rapid Adaptation,'' \textit{IEEE Robotics and Automation Letters}, 8(4):2189--2196, 2023.
+  \item Aakaash Narayanan, Jose Berlioz, Kit Danison-Fieldhouse, Kyle Hazelwood, Maira Khan, Jason St.\ John, Nhan Tran, Andrew Whitbeck, \me, Matthew R.\ Walter, ``Surrogate Model for Third-Integer Resonance Extraction at the Fermilab Delivery Ring,'' \textit{NAPAC 2025}. \href{https://doi.org/10.18429/JACoW-NAPAC2025-MOP089}{doi:10.18429/JACoW-NAPAC2025-MOP089}.
 \end{itemize}
 
 % =========================== EXPERIENCE ======================================
-\section{Work Experience}
+\section{Industry Experience}
 \daterow{\textbf{Game AI Algorithm Intern} \textbullet\ NetEase AI Lab}{Apr.\ 2023 -- Aug.\ 2023}
 \vspace{1pt}
 \begin{itemize}
-  \item Developed a Game AI training framework based on curriculum learning and self-play algorithms.
-  \item Implemented a distributed reinforcement learning framework using CPU clusters and multi-GPUs.
-  \item Employed Elo score to identify the optimal diverse and effective models; maintained a long-term model pool to enhance self-play performance.
   \item Achieved 1st place in the Olympic competition at IJCAI.
+  \item Built a game-AI training framework that combined curriculum learning with self-play, on distributed reinforcement learning across CPU clusters and multiple GPUs.
+  \item Kept a long-term model pool ranked by Elo rating to pick strong and diverse opponents for self-play.
 \end{itemize}
 
-% =========================== SERVICE & AWARDS ================================
-\section{Service \& Awards}
+% =========================== AWARDS & TEACHING ===============================
+\section{Honors \& Teaching}
 \begin{itemize}
   \item \textbf{Best Paper Award on Robot Learning}, ICRA 2026 (for ``Do You Know Where Your Camera Is?'').
-  \item Teaching Assistant, \textit{Artificial Intelligence: Theory and Applications}, 2023: designed a reinforcement learning project, held interactive Q\&A sessions, and gave feedback on assignments.
-  \item China Scholarship Council (CSC) Scholarship, 2020--2022.
-  \item Academic Excellence Scholarship, 2019.
+  \item Teaching Assistant, \textit{Introduction to Machine Learning} (TTIC 31020), TTIC, Autumn 2025.
+  \item Teaching Assistant, \textit{Artificial Intelligence: Theory and Applications}, Shanghai Jiao Tong University, 2023; designed the course's reinforcement learning project.
 \end{itemize}
 
 % =========================== SKILLS ==========================================
 \section{Skills}
 \begin{itemize}
-  \item \textbf{Languages:} Mandarin (native); French (DELF B2); English (TOEFL 110, GRE 163V/170Q/4.0AW; extensive scientific writing experience).
   \item \textbf{Programming:} Python, C++, Java.
+  \item \textbf{Languages:} Mandarin (native), English (fluent), French (DELF B2).
 \end{itemize}
 
 \end{document}

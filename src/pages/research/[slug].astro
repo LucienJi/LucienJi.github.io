@@ -73,7 +73,7 @@ const cover =
 const tags = project.tags;
 ---
 
-<BaseLayout title={project.title} description={project.summary}>
+<BaseLayout title={project.title} description={project.summary ?? project.title}>
   <article class="project section">
     <header class="project__head wrap-read">
       <a class="mlink project__back" href={withBase("/research")}>← Research</a>
@@ -82,7 +82,7 @@ const tags = project.tags;
 
       <h1>{project.title}</h1>
 
-      <p class="lede project__summary">{project.summary}</p>
+      {project.summary && <p class="lede project__summary">{project.summary}</p>}
 
       {
         tags.length > 0 && (

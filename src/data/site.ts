@@ -58,8 +58,7 @@ const features: SiteConfig["features"] = {
 export const site: SiteConfig = {
   name: "Jingtian Ji",
   shortName: "Jingtian Ji", // masthead wordmark
-  tagline:
-    "Robotics and machine learning — teaching robots to perceive, understand, and act in the real world.", // TODO: replace with your own one-line thesis
+  tagline: "", // empty hides the hero line
   description:
     "Jingtian Ji — PhD student in robotics and machine learning at the Toyota Technological Institute at Chicago (TTIC), advised by Matthew R. Walter.",
   role: "PhD Student",

@@ -16,7 +16,6 @@ links:
   project: "/research/know-your-camera"
   website: "https://ripl.github.io/know_your_camera/"
   bibtex: "@inproceedings{jiang2026knowyourcamera,\n  title={Do You Know Where Your Camera Is? View-Invariant Policy Learning with Camera Conditioning},\n  author={Jiang, Tianchong and Ji, Jingtian and Tan, Xiangshan and Fang, Jiading and Bhattad, Anand and Guizilini, Vitor and Walter, Matthew R.},\n  booktitle={IEEE International Conference on Robotics and Automation (ICRA)},\n  year={2026}\n}"
-oneLiner: "Conditioning robot policies on camera pose via per-pixel ray embeddings makes them robust to viewpoint changes."
 tags:
   - "imitation-learning"
   - "behavior-cloning"
@@ -25,4 +24,5 @@ tags:
   - "robot-manipulation"
 teaser: "projects/know-your-camera/teaser.jpg"
 award: "Best Paper Award on Robot Learning"
+theme: "other"
 selected: true

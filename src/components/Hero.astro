@@ -60,7 +60,7 @@ function plateCaption(entry: CollectionEntry<"photos">): string {
 
       <h1 class="hero__name">{site.name}</h1>
 
-      <p class="hero__tagline">{site.tagline}</p>
+      {site.tagline && <p class="hero__tagline">{site.tagline}</p>}
 
       <NowStatus class="hero__now" />
 

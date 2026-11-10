@@ -2,9 +2,9 @@
 /**
  * /research — Research (The Record) — DESIGN.md §7.2.
  *
- * A short research-statement lede in the reading column, then the COMPLETE body
- * of work: publications grouped by year (newest first), each year a large mono
- * folio in the `.spread` rail and each paper a <PaperCard>.
+ * The COMPLETE body of work: publications grouped by line of work (THEMES below, set per paper by
+ * the `theme` field), each group numbered by a mono folio in the `.spread` rail,
+ * with a title and its papers (newest first) as <PaperCard>s.
  *
  * Above the list: a Selected / All scope toggle + mono <Tag> topic filters built
  * from the union of every publication's tags. Filtering is a small, idempotent
@@ -34,14 +34,30 @@ const sorted: Pub[] = (await getCollection("publications")).sort(
   (a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title),
 );
 
-// Group by year (insertion order already newest→oldest from the sort above).
-const byYear = new Map<number, Pub[]>();
-for (const entry of sorted) {
-  const list = byYear.get(entry.data.year);
-  if (list) list.push(entry);
-  else byYear.set(entry.data.year, [entry]);
-}
-const years = [...byYear.keys()].sort((a, b) => b - a);
+// Lines of work, in display order. A paper joins one via its `theme` field;
+// empty themes are skipped.
+const THEMES: { id: Pub["data"]["theme"]; title: string }[] = [
+  {
+    id: "action-tokenization",
+    title: "Action Tokenization for Robot Policies",
+  },
+  {
+    id: "shared-autonomy",
+    title: "Shared Autonomy",
+  },
+  {
+    id: "rl-robotics",
+    title: "Reinforcement Learning for Robotics",
+  },
+  {
+    id: "other",
+    title: "Other Projects",
+  },
+];
+const groups = THEMES.map((t) => ({
+  ...t,
+  papers: sorted.filter((e) => e.data.theme === t.id),
+})).filter((g) => g.papers.length > 0);
 
 // Topic filters = the de-duplicated union of every publication's tags, A→Z.
 const allTags = [...new Set(sorted.flatMap((e) => e.data.tags))].sort((a, b) =>
@@ -51,13 +67,10 @@ const allTags = [...new Set(sorted.flatMap((e) => e.data.tags))].sort((a, b) =>
 // show them de-hyphenated, but keep the raw token for matching.
 const prettyTag = (t: string) => t.replace(/-/g, " ");
 
-// Placeholder research statement (calm, editorial; real copy drops in here).
-const statement =
-  "I build robots that learn from interaction — turning messy, real-world experience into behaviour reliable enough to trust, across robot learning, reinforcement learning, perception, and sim-to-real transfer. What follows is the complete record, newest first; filter it by focus, or narrow to the selected highlights.";
 
 // A trimmed, page-specific meta description (≤160 chars) for SEO/social cards.
 const description =
-  "The complete research record — work in robot learning, reinforcement learning, perception, and sim-to-real transfer, newest first.";
+  "Research record: action tokenization for robot policies, shared autonomy, and reinforcement learning for robotics.";
 ---
 
 <BaseLayout title="Research" description={description}>
@@ -65,7 +78,6 @@ const description =
     <header class="research__head">
       <Eyebrow>§ The Record</Eyebrow>
       <h1 class="research__title">Research</h1>
-      <p class="lede research__statement">{statement}</p>
     </header>
 
     <div class="research__controls" data-research-filter>
@@ -112,14 +124,22 @@ const description =
 
     <div class="research__results" id="publications" data-results>
       {
-        years.map((year) => (
-          <div class="spread year-group" data-year-group>
-            <h2 class="rail year-folio">
-              <span class="u-visually-hidden">Publications from </span>
-              {year}
-            </h2>
-            <ul class="main year-group__list" role="list">
-              {byYear.get(year)!.map((entry) => (
+        groups.map((group, i) => (
+          <section
+            class="spread theme-group"
+            id={group.id}
+            aria-labelledby={`theme-${group.id}`}
+            data-group
+          >
+            <p class="rail theme-folio" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </p>
+            <div class="main">
+              <h2 class="theme-group__title" id={`theme-${group.id}`}>
+                {group.title}
+              </h2>
+            <ul class="theme-group__list" role="list">
+              {group.papers.map((entry) => (
                 <li
                   class="paper-row"
                   data-paper
@@ -130,7 +150,8 @@ const description =
                 </li>
               ))}
             </ul>
-          </div>
+            </div>
+          </section>
         ))
       }
 
@@ -154,13 +175,9 @@ const description =
 </BaseLayout>
 
 <style>
-  /* Header: flush-left; the statement holds the reading measure. */
+  /* Header: flush-left. */
   .research__title {
     margin-top: var(--space-3);
-  }
-  .research__statement {
-    margin-top: var(--space-6);
-    max-width: var(--measure-read);
   }
 
   /* ---- Controls: scope toggle + topic tags, divided from the list ---- */
@@ -234,20 +251,20 @@ const description =
     display: inline-flex;
   }
 
-  /* ---- Results: one .spread per year (folio in rail, cards in main) ---- */
+  /* ---- Results: one .spread per line of work (folio in rail, cards in main) ---- */
   .research__results {
     margin-top: var(--space-16);
     display: flex;
     flex-direction: column;
     gap: var(--space-16);
   }
-  .year-group {
+  .theme-group {
     scroll-margin-top: var(--space-16);
   }
 
-  /* The year as a large mono folio in the margin rail. Overrides the global
-     .spread > .rail meta defaults (more specific: two classes + page scope). */
-  .rail.year-folio {
+  /* The group number as a large mono folio in the margin rail. Overrides the
+     global .spread > .rail meta defaults (more specific: two classes + page scope). */
+  .rail.theme-folio {
     font-family: var(--font-mono);
     font-size: var(--fs-h2);
     font-weight: 500;
@@ -257,19 +274,23 @@ const description =
     color: var(--muted);
   }
 
-  .year-group__list {
+  .theme-group__title {
+    font-size: var(--fs-h2);
+  }
+
+  .theme-group__list {
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
-    margin: 0;
+    margin: var(--space-6) 0 0;
     padding: 0;
   }
 
-  /* Filtering hides single rows and whole (now-empty) years. The explicit rule
-     on .year-group beats the global `.spread { display: grid }` so a hidden
-     year truly collapses; shown again it returns to the grid. */
+  /* Filtering hides single rows and whole (now-empty) groups. The explicit rule
+     on .theme-group beats the global `.spread { display: grid }` so a hidden
+     group truly collapses; shown again it returns to the grid. */
   .paper-row[hidden],
-  .year-group[hidden] {
+  .theme-group[hidden] {
     display: none;
   }
 
@@ -315,7 +336,7 @@ const description =
       results.querySelectorAll<HTMLElement>("[data-paper]"),
     );
     const groups = Array.from(
-      results.querySelectorAll<HTMLElement>("[data-year-group]"),
+      results.querySelectorAll<HTMLElement>("[data-group]"),
     );
     const empty = results.querySelector<HTMLElement>("[data-empty]");
     const emptyLive = results.querySelector<HTMLElement>("[data-empty-live]");
@@ -327,7 +348,7 @@ const description =
     const tokensOf = (el: HTMLElement) =>
       (el.getAttribute("data-tags") || "").split(/\s+/).filter(Boolean);
 
-    // Re-evaluate every row, collapse empty years, surface the empty state.
+    // Re-evaluate every row, collapse empty groups, surface the empty state.
     function apply() {
       let visible = 0;
       for (const p of papers) {

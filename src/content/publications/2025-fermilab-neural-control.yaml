@@ -1,0 +1,25 @@
+title: "Fast Adaptive Neural Control of Resonant Extraction at Fermilab"
+authors:
+  - "Andrew Whitbeck"
+  - "Jose Berlioz"
+  - "Kit Danison-Fieldhouse"
+  - "Kyle Hazelwood"
+  - "Maira Khan"
+  - "Jovan Mitrevski"
+  - "Aakaash Narayanan"
+  - "Jason St. John"
+  - "Nhan Tran"
+  - "Jingtian Ji"
+  - "Matthew R. Walter"
+venue: "North American Particle Accelerator Conference (NAPAC)"
+year: 2025
+type: "conference"
+links:
+  arxiv: "https://arxiv.org/abs/2511.19099"
+  pdf: "https://doi.org/10.18429/JACoW-NAPAC2025-MOP039"
+tags:
+  - "reinforcement-learning"
+  - "adaptive-control"
+  - "neural-control"
+theme: "rl-robotics"
+selected: false

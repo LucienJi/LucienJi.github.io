@@ -13,3 +13,7 @@
 *.nav
 *.snm
 *.vrb
+
+# Application build: private.tex holds the phone number and stays local.
+private.tex
+Jingtian_Ji_CV.pdf

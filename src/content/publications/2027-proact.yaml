@@ -13,7 +13,6 @@ links:
   project: "/research/proact"
   website: "https://ripl.github.io/action-tokenization-web/proact/"
   bibtex: "@misc{chen2026beyond,\n  title={Beyond Reconstruction: What Matters in Action Tokenization for Robot Policies?},\n  author={Chen, Haoran and Ji, Jingtian and Wheeler, Samuel and Stocking, Kaylene Caswell and Walter, Matthew R.},\n  year={2026},\n  eprint={2610.09170},\n  archivePrefix={arXiv}\n}"
-oneLiner: "Action tokenizers should be trained as a policy interface: ProAct makes tokens easier to predict and robust to mispredictions, lifting success on Robomimic, LIBERO, RoboTwin, a VLA, and a real robot."
 tags:
   - "action-tokenization"
   - "vision-language-action"
@@ -21,4 +20,5 @@ tags:
   - "robot-learning"
   - "manipulation"
 teaser: "projects/proact/teaser.jpg"
+theme: "action-tokenization"
 selected: true

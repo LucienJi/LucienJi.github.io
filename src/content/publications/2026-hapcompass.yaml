@@ -14,7 +14,6 @@ links:
   project: "/research/hapcompass"
   website: "https://ripl.github.io/HapCompass/"
   bibtex: "@inproceedings{tan2026hapcompass,\n  title={HapCompass: A Rotational Haptic Device for Contact-Rich Robotic Teleoperation},\n  author={Tan, Xiangshan and Ji, Jingtian and Jiang, Tianchong and Lopes, Pedro and Walter, Matthew R.},\n  booktitle={IEEE International Conference on Robotics and Automation (ICRA)},\n  year={2026}\n}"
-oneLiner: "A single-actuator wearable haptic device that renders directional touch cues to improve contact-rich robot teleoperation and imitation learning."
 tags:
   - "haptics"
   - "teleoperation"
@@ -22,4 +21,5 @@ tags:
   - "human-robot-interaction"
   - "manipulation"
 teaser: "projects/hapcompass/teaser.png"
+theme: "other"
 selected: true
