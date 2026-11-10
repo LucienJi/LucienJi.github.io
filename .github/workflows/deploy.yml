@@ -43,3 +43,7 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          # Default is 10 min. On 2026-11-09 the ~406 MB artifact (photography in many sizes) hit that limit
+          # three times in a row while Pages was still syncing; the build itself was fine.
+          timeout: 1800000
