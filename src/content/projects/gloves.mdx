@@ -1,7 +1,7 @@
 ---
 title: "Flow-based Policy Adaptation without Policy Updates"
 year: 2026
-cover: "projects/gloves/teaser.png"
+cover: "projects/gloves/teaser.jpg"
 tags:
   - "robot-learning"
   - "policy-adaptation"
@@ -18,4 +18,4 @@ draft: false
 
 ## Abstract
 
-Pretrained robot policies, foundation models, and even human teleoperators offer a shortcut past learning skills from scratch, but their actions are often imperfect — noisy, suboptimal, or subtly misaligned with what a task actually requires. This work addresses this gap with a family of flow-based adaptation methods that correct non-expert actions by transporting them toward an expert action distribution, rather than replacing the underlying controller outright. The approach is deliberately selective: the same learned flow used for correction also yields, via reverse flow evaluation, an in-distribution score that doubles as an intervention gate. Actions that already look consistent with expert behavior pass through untouched; only anomalous or out-of-distribution actions are adapted, so assistance is provided only when necessary. This preserves a base agent's intent rather than overriding it wholesale, and it needs only a small number of demonstrations or reusable successful skill segments to do so, with no retraining of the underlying policy.
+Foundation models and other policies trained on large, diverse datasets give robots semantic and task knowledge that would be hard to acquire from task-specific demonstrations alone, but they often lack the environment- and embodiment-specific knowledge needed for precise, reliable execution. GLOVES is a flow-based framework that complements an existing agent with a lightweight, goal-agnostic expert action prior: it refines the action chunks the agent proposes without updating the agent's parameters. The prior captures observation-conditioned expert behavior, while the agent's proposal supplies the task- and context-specific intent that the correction aims to preserve. The same learned flow also yields, through reverse flow evaluation, an in-distribution score that serves as an intervention gate: actions consistent with the expert distribution pass through unchanged, and only anomalous or out-of-distribution actions are corrected, so assistance is given only when necessary. Across controlled OOD-recovery studies, simulation benchmarks, and real-robot experiments, GLOVES consistently improves the success of vision-language-action models (VLAs) and Code-as-Policy agents without retraining the underlying policy.
