@@ -1,10 +1,10 @@
 ---
 /**
- * Tag — a mono filter / label chip.
+ * Tag — a filter / label chip.
  *
  * Renders a base-aware <a> when `href` is given, a toggle <button> when
  * `pressed` is supplied, otherwise a static <span>.
- * When active, it carries the cobalt-on-`--accent-soft` treatment PLUS a
+ * When active, it carries the accent-on-`--accent-soft` treatment PLUS a
  * non-color cue (font-weight + underline) and the matching state attribute
  * (`aria-pressed` for the toggle variant, `aria-current` for an active link),
  * because color is never the only signal (DESIGN §10). Composes design tokens only.
@@ -45,9 +45,8 @@ const isActive = isToggle ? pressed : active; // toggle's visual active follows 
     justify-content: center;
     min-height: var(--space-8); /* 32px — comfortable ≥24px hit area */
     padding: var(--space-2) var(--space-3);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-meta);
-    letter-spacing: 0.04em;
     line-height: 1.2;
     color: var(--muted);
     background: transparent;
@@ -70,7 +69,7 @@ const isActive = isToggle ? pressed : active; // toggle's visual active follows 
     border-color: var(--accent);
   }
 
-  /* Active filter: cobalt on --accent-soft + non-color cue (weight + underline). */
+  /* Active filter: accent on --accent-soft + non-color cue (weight + underline). */
   .tag--active {
     color: var(--accent);
     background: var(--accent-soft);

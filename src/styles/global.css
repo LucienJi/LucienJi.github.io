@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Monograph — Global styles
+   Global styles
    Reset + element defaults + layout utilities + .prose. Component-specific
    styling lives (scoped) in each .astro component. See DESIGN.md.
    ========================================================================== */
@@ -19,10 +19,9 @@ body {
   min-height: 100svh;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--fs-body);
-  line-height: 1.7;
-  font-optical-sizing: auto;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -42,22 +41,23 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 
 /* ---------- Headings & text defaults ---------- */
 h1, h2, h3, h4 {
-  font-family: var(--font-serif);
-  color: var(--ink);
-  font-weight: 600;
-  line-height: 1.15;
+  font-family: var(--font-sans);
+  color: var(--heading);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
-h1 { font-size: var(--fs-h1); font-weight: 500; line-height: 1.1; letter-spacing: -0.005em; }
+h1 { font-size: var(--fs-h1); line-height: 1.15; letter-spacing: -0.02em; }
 h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); line-height: 1.3; }
+h3 { font-size: var(--fs-h3); line-height: 1.4; font-weight: 600; color: var(--ink); letter-spacing: 0; }
 
 a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent-press); }
 
 strong, b { font-weight: 600; }
 
-/* ---------- Links: cobalt underline draws on hover AND focus ---------- */
+/* ---------- Links: accent underline draws on hover AND focus ---------- */
 .link {
   color: inherit;
   text-decoration: none;
@@ -92,9 +92,8 @@ strong, b { font-weight: 600; }
   grid-template-columns: 1fr;
 }
 .spread > .rail {
-  font-family: var(--font-mono);
   font-size: var(--fs-meta);
-  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
   color: var(--faint);
 }
 @media (min-width: 1024px) {
@@ -109,21 +108,18 @@ strong, b { font-weight: 600; }
 
 /* ---------- Text utilities ---------- */
 .mono { font-family: var(--font-mono); }
+/* A quiet label above a heading (e.g. "Research · 2026"). Not accented: the
+   accent is reserved for clickable things (tokens.css, the 70/20/10 note). */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-eyebrow);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--accent);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--muted);
 }
 .meta {
-  font-family: var(--font-mono);
   font-size: var(--fs-meta);
-  letter-spacing: 0.04em;
   color: var(--faint);
 }
-.caption { font-size: var(--fs-caption); font-style: italic; color: var(--muted); }
+.caption { font-size: var(--fs-caption); color: var(--muted); }
 .lede { font-size: var(--fs-lede); line-height: 1.6; color: var(--muted); text-wrap: pretty; }
 .small { font-family: var(--font-sans); font-size: var(--fs-small); }
 
@@ -131,8 +127,7 @@ strong, b { font-weight: 600; }
 .prose {
   max-width: var(--measure-read);
   font-size: var(--fs-body);
-  line-height: 1.7;
-  font-variant-numeric: oldstyle-nums proportional-nums;
+  line-height: 1.65;
   text-wrap: pretty;
 }
 .prose > * + * { margin-top: 1.4em; }
@@ -144,10 +139,9 @@ strong, b { font-weight: 600; }
 .prose ul, .prose ol { padding-left: 1.4em; }
 .prose li + li { margin-top: 0.4em; }
 .prose blockquote {
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--line);
   padding-left: var(--space-4);
   color: var(--muted);
-  font-style: italic;
 }
 .prose code {
   font-family: var(--font-mono);
@@ -168,18 +162,7 @@ strong, b { font-weight: 600; }
 .prose hr { border: none; border-top: 1px solid var(--line); margin-block: var(--space-12); }
 .prose img { border-radius: var(--radius); margin-block: var(--space-6); }
 .prose figure { margin-block: var(--space-8); }
-.prose figcaption { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--faint); margin-top: var(--space-2); }
-
-/* Optional cobalt drop-cap (bio / notes) */
-.prose.drop-cap > p:first-of-type::first-letter {
-  float: left;
-  font-weight: 500;
-  font-size: 3.2em;
-  line-height: 0.78;
-  padding-right: 0.08em;
-  margin-top: 0.06em;
-  color: var(--accent);
-}
+.prose figcaption { font-size: var(--fs-meta); color: var(--faint); margin-top: var(--space-2); }
 
 /* ---------- Accessibility ---------- */
 :focus-visible {
@@ -199,7 +182,6 @@ strong, b { font-weight: 600; }
   border: 1px solid var(--line);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius);
-  font-family: var(--font-mono);
   font-size: var(--fs-meta);
   transition: top var(--dur) var(--ease);
 }

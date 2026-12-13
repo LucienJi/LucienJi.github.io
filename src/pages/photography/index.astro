@@ -1,13 +1,12 @@
 ---
 // /photography — the Plates index (DESIGN.md §7.5 / §8).
 //
-// The artist side of the monograph, presented as a photo-book: every named
+// The artist side of the site, presented as a photo-book: every named
 // series is laid out as an editorial PHOTO-ESSAY (roman folio + title + intro +
 // an aspect-respecting sequence of full-bleed singles, diptychs and small
 // clusters) in the book's running `order`. The whole route is forced onto the
-// Nocturne "Plate" palette (forceTheme="dark") so prints glow on dark gallery
-// walls; the Masthead swaps its theme toggle for the "§ PLATES" label
-// automatically.
+// dark palette (forceTheme="dark") so prints glow on dark gallery walls; the
+// Masthead hides its theme toggle automatically.
 //
 // A single <h1> ("Photography") supplies the page heading; each <PhotoEssay>
 // keeps its default <h2> series title, so the heading outline stays ordered.
@@ -21,7 +20,6 @@ import { getCollection } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import PhotoEssay from "@components/PhotoEssay.astro";
 import Lightbox from "@components/Lightbox.astro";
-import Eyebrow from "@components/Eyebrow.astro";
 import { withBase } from "@lib/url";
 
 // Series in the photo-book's running order (I, II, III …).
@@ -56,7 +54,6 @@ const indexMeta =
   forceTheme="dark"
 >
   <section class="ph-intro section wrap-wide">
-    <Eyebrow>§ Plates</Eyebrow>
     <h1 class="ph-intro__title">Photography</h1>
     <p class="ph-intro__lede lede">
       Series presented as photo-essays — full-bleed singles, diptychs, and small
@@ -116,8 +113,7 @@ const indexMeta =
     margin-top: var(--space-8);
   }
   .ph-essay__more {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-ui);
-    letter-spacing: 0.04em;
   }
 </style>

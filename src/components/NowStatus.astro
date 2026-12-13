@@ -1,4 +1,8 @@
 ---
+// The honest status line from site.now (e.g. "Seeking Summer 2027 research
+// internships"), shown as a small accent pill. It is one of the few things that
+// get the accent color, because it is the one line on the page a recruiter
+// should not miss. Empty site.now → renders nothing.
 import { site } from "../data/site";
 interface Props {
   class?: string;
@@ -10,9 +14,8 @@ const { now } = site;
 {
   now && (
     <p class={`now ${className}`}>
-      <span class="now__dot" aria-hidden="true" />
-      <span class="now__kicker">NOW</span>
-      <span class="now__text">{now}</span>
+      <span class="u-visually-hidden">Now: </span>
+      {now}
     </p>
   )
 }
@@ -21,26 +24,12 @@ const { now } = site;
   .now {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
-    font-family: var(--font-mono);
-    font-size: var(--fs-meta);
-    letter-spacing: 0.03em;
-  }
-  .now__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-    flex: none;
-  }
-  .now__kicker { color: var(--accent); letter-spacing: 0.1em; }
-  .now__text { color: var(--muted); }
-  @media (prefers-reduced-motion: no-preference) {
-    .now__dot { animation: now-pulse 2.6s var(--ease) infinite; }
-  }
-  @keyframes now-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
   }
 </style>

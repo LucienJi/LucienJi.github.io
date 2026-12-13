@@ -3,9 +3,9 @@
  * TimelineEntry — one row of the CV Timeline (DESIGN.md §6.22, §7.4).
  *
  * Renders an <li> built on the global `.spread` margin-rail grid:
- *   .rail  → the mono, tabular date range ("start — end", or "start — Present"
+ *   .rail  → the tabular date range ("start — end", or "start — Present"
  *            when `end` is omitted; collapses to a single date when start===end)
- *   .main  → role (serif voice) + org · location (meta) + one-line summary
+ *   .main  → role (row title) + org · location (meta) + one-line summary
  *
  * Designed to be rendered inside <Timeline>'s grouped <ul role="list">.
  */
@@ -60,15 +60,14 @@ const samePoint = end !== undefined && end === start;
 </li>
 
 <style>
-  /* Mono date range in the rail. Font family + faint colour + right-alignment
+  /* Date range in the rail. Font family + faint colour + right-alignment
      come from the global `.spread > .rail` rule; we only pin tabular figures. */
   .tl-entry__dates {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Role — the serif "voice", the row title. */
+  /* Role — the row title. */
   .tl-entry__role {
-    font-family: var(--font-serif);
     font-size: var(--fs-h3);
     font-weight: 600;
     line-height: 1.3;
@@ -79,8 +78,7 @@ const samePoint = end !== undefined && end === start;
   /* Org + location line. */
   .tl-entry__org {
     margin-top: var(--space-1);
-    font-family: var(--font-serif);
-    font-size: var(--fs-body);
+    font-size: var(--fs-ui);
     line-height: 1.4;
     color: var(--ink);
   }
@@ -88,15 +86,14 @@ const samePoint = end !== undefined && end === start;
     color: var(--faint);
   }
   .tl-entry__loc {
-    font-family: var(--font-mono);
     font-size: var(--fs-meta);
-    letter-spacing: 0.04em;
     color: var(--faint);
   }
 
   /* One-line plain-language summary. */
   .tl-entry__summary {
-    margin-top: var(--space-2);
+    margin-top: var(--space-1);
+    font-size: var(--fs-ui);
     color: var(--muted);
     text-wrap: pretty;
   }

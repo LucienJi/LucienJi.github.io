@@ -8,7 +8,7 @@
 // which renders a <button data-lightbox-trigger> carrying:
 //   data-src      — a large, already base-correct image URL (astro:assets)
 //   data-alt      — the image's alt text
-//   data-caption  — the mono caption (e.g. "Plate IV — Kyoto, 2024")
+//   data-caption  — the caption (e.g. "Plate IV — Kyoto, 2024")
 // Because triggers are <button>s, a native click already covers Enter/Space,
 // so wiring "click" satisfies pointer + keyboard activation.
 //
@@ -306,7 +306,7 @@
     opacity: 1;
   }
 
-  /* Mono caption + counter, pinned bottom-left within the editorial gutter. */
+  /* Caption + counter, pinned bottom-left within the editorial gutter. */
   .lightbox__meta {
     flex: 0 0 auto;
     align-self: flex-start;
@@ -315,8 +315,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
-    font-family: var(--font-mono);
-    letter-spacing: 0.04em;
+    font-family: var(--font-sans);
     text-align: left;
     pointer-events: none; /* never intercept a backdrop-to-close click */
   }

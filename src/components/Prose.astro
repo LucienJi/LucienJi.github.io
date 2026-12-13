@@ -1,10 +1,10 @@
 ---
-// Wrapper for long-form MDX/markdown bodies: 720px measure, serif prose,
-// link styling, optional cobalt drop cap. Wrap <Content /> renders in this.
+// Wrapper for long-form MDX/markdown bodies: 720px measure, prose rhythm and
+// link styling (global .prose). Wrap <Content /> renders in this.
+// (The optional drop cap was removed in the 2026-12 redesign.)
 interface Props {
   class?: string;
-  dropCap?: boolean;
 }
-const { class: className = "", dropCap = false } = Astro.props;
+const { class: className = "" } = Astro.props;
 ---
-<div class={`prose ${dropCap ? "drop-cap" : ""} ${className}`}><slot /></div>
+<div class={`prose ${className}`}><slot /></div>

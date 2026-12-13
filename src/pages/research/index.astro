@@ -1,12 +1,12 @@
 ---
 /**
- * /research — Research (The Record) — DESIGN.md §7.2.
+ * /research — Research — DESIGN.md §7.2.
  *
  * The COMPLETE body of work: publications grouped by line of work (THEMES below, set per paper by
- * the `theme` field), each group numbered by a mono folio in the `.spread` rail,
- * with a title and its papers (newest first) as <PaperCard>s.
+ * the `theme` field), each group a heading over its papers (newest first) as
+ * <PaperCard> rows.
  *
- * Above the list: a Selected / All scope toggle + mono <Tag> topic filters built
+ * Above the list: a Selected / All scope toggle + <Tag> topic filters built
  * from the union of every publication's tags. Filtering is a small, idempotent
  * `astro:page-load` island that shows/hides rows by data attributes
  * (`data-selected`, `data-tags`) — "Selected" keeps only selected===true; tag
@@ -17,11 +17,10 @@
  * The full list renders server-side, so filtering is a pure progressive
  * enhancement: with JS off you still get the entire, scannable record.
  *
- * Composes the foundation only (BaseLayout, Eyebrow, PaperCard, Tag, Toast,
- * the .spread rail + global utilities); no foundation file is modified.
+ * Composes the foundation only (BaseLayout, PaperCard, Tag, Toast, global
+ * utilities); no foundation file is modified.
  */
 import BaseLayout from "@layouts/BaseLayout.astro";
-import Eyebrow from "@components/Eyebrow.astro";
 import PaperCard from "@components/PaperCard.astro";
 import Tag from "@components/Tag.astro";
 import Toast from "@components/Toast.astro";
@@ -76,7 +75,6 @@ const description =
 <BaseLayout title="Research" description={description}>
   <section class="section wrap-wide research">
     <header class="research__head">
-      <Eyebrow>§ The Record</Eyebrow>
       <h1 class="research__title">Research</h1>
     </header>
 
@@ -124,16 +122,13 @@ const description =
 
     <div class="research__results" id="publications" data-results>
       {
-        groups.map((group, i) => (
+        groups.map((group) => (
           <section
-            class="spread theme-group"
+            class="theme-group"
             id={group.id}
             aria-labelledby={`theme-${group.id}`}
             data-group
           >
-            <p class="rail theme-folio" aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </p>
             <div class="main">
               <h2 class="theme-group__title" id={`theme-${group.id}`}>
                 {group.title}
@@ -177,12 +172,12 @@ const description =
 <style>
   /* Header: flush-left. */
   .research__title {
-    margin-top: var(--space-3);
+    margin: 0;
   }
 
   /* ---- Controls: scope toggle + topic tags, divided from the list ---- */
   .research__controls {
-    margin-top: var(--space-12);
+    margin-top: var(--space-8);
     padding-bottom: var(--space-6);
     border-bottom: 1px solid var(--line);
     display: flex;
@@ -196,14 +191,12 @@ const description =
     gap: var(--space-3);
   }
   .control__label {
-    font-family: var(--font-mono);
-    font-size: var(--fs-eyebrow);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--faint);
+    font-size: var(--fs-meta);
+    font-weight: 600;
+    color: var(--muted);
   }
 
-  /* Selected / All — a mono segmented control. Active = fill + weight +
+  /* Selected / All — a segmented control. Active = fill + weight +
      underline (never colour alone), mirroring the foundation Tag's active cue. */
   .scope {
     display: inline-flex;
@@ -214,9 +207,8 @@ const description =
   .scope__btn {
     min-height: var(--space-8); /* ≥24px hit area */
     padding: var(--space-2) var(--space-3);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-meta);
-    letter-spacing: 0.04em;
     color: var(--muted);
     background: transparent;
     transition:
@@ -251,44 +243,35 @@ const description =
     display: inline-flex;
   }
 
-  /* ---- Results: one .spread per line of work (folio in rail, cards in main) ---- */
+  /* ---- Results: one block per line of work: heading + paper rows ---- */
   .research__results {
-    margin-top: var(--space-16);
+    margin-top: var(--space-12);
     display: flex;
     flex-direction: column;
-    gap: var(--space-16);
+    gap: var(--space-12);
   }
   .theme-group {
     scroll-margin-top: var(--space-16);
   }
 
-  /* The group number as a large mono folio in the margin rail. Overrides the
-     global .spread > .rail meta defaults (more specific: two classes + page scope). */
-  .rail.theme-folio {
-    font-family: var(--font-mono);
-    font-size: var(--fs-h2);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
-    line-height: 1.1;
-    color: var(--muted);
-  }
-
+  /* Group heading — same look as SectionMarker: heading color over a 2px rule. */
   .theme-group__title {
     font-size: var(--fs-h2);
+    padding-bottom: var(--space-2);
+    border-bottom: 2px solid var(--heading);
   }
 
+  /* Paper rows, a hairline between them. */
   .theme-group__list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-    margin: var(--space-6) 0 0;
+    margin: 0;
     padding: 0;
   }
+  /* `~` with :not([hidden]) so a filtered-out first row leaves no stray rule. */
+  .theme-group__list > .paper-row:not([hidden]) ~ .paper-row:not([hidden]) {
+    border-top: 1px solid var(--line);
+  }
 
-  /* Filtering hides single rows and whole (now-empty) groups. The explicit rule
-     on .theme-group beats the global `.spread { display: grid }` so a hidden
-     group truly collapses; shown again it returns to the grid. */
+  /* Filtering hides single rows and whole (now-empty) groups. */
   .paper-row[hidden],
   .theme-group[hidden] {
     display: none;
@@ -301,9 +284,7 @@ const description =
   }
   .research__reset {
     margin-left: var(--space-2);
-    font-family: var(--font-mono);
     font-size: var(--fs-meta);
-    letter-spacing: 0.04em;
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;

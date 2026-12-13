@@ -1,6 +1,6 @@
 ---
 // The SHARED chassis (DESIGN.md §6.9): 1px hairline frame + soft shadow +
-// optional mono metadata strip. PaperCard, PhotoPlate, ProjectCard and
+// optional metadata strip. PaperCard, PhotoPlate, ProjectCard and
 // TimelineEntry all compose this — same chassis, different cargo.
 //
 // Slots: "media" (full-bleed top), default (padded body), "meta" (footer strip).
@@ -46,7 +46,7 @@ const hasMeta = Astro.slots.has("meta");
   .card__meta {
     padding: var(--space-3) var(--card-pad);
     border-top: 1px solid var(--line);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-meta);
     color: var(--faint);
   }

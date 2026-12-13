@@ -2,7 +2,7 @@
 /**
  * /research/[slug] — Project deep-dive (DESIGN.md §7.3).
  *
- * Reads like a mini paper page: a mono resource row (arXiv · Code · Video ·
+ * Reads like a mini paper page: a resource row (arXiv · Code · Video ·
  * Website) at the top, an optional wide cover/teaser figure, then the authored
  * MDX body in the 720px reading column. Figures written in the MDX may break out
  * of the column with `class="wide"` (→ the ~1140px wide measure) or the global
@@ -78,7 +78,7 @@ const tags = project.tags;
     <header class="project__head wrap-read">
       <a class="mlink project__back" href={withBase("/research")}>← Research</a>
 
-      <Eyebrow>§ Research — {project.year}</Eyebrow>
+      <Eyebrow>Research · {project.year}</Eyebrow>
 
       <h1>{project.title}</h1>
 
@@ -144,7 +144,7 @@ const tags = project.tags;
     margin-top: var(--space-4);
   }
 
-  /* The return control reads as a quiet mono eyebrow above the kicker. */
+  /* The return control reads as a quiet eyebrow above the kicker. */
   .project__back {
     display: inline-block;
   }
@@ -162,7 +162,7 @@ const tags = project.tags;
     padding: 0;
   }
 
-  /* Resource row — mono, dot-separated, with a little extra air above it. */
+  /* Resource row — dot-separated, with a little extra air above it. */
   .project__links {
     display: flex;
     flex-wrap: wrap;
@@ -181,11 +181,10 @@ const tags = project.tags;
     color: var(--faint);
   }
 
-  /* Mono action link — cobalt, underline draws on hover AND focus (kbd-equal). */
+  /* Action link — accent, underline draws on hover AND focus (kbd-equal). */
   .mlink {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-meta);
-    letter-spacing: 0.04em;
     color: var(--accent);
     text-decoration: none;
     background-image: linear-gradient(var(--accent), var(--accent));

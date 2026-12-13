@@ -1,47 +1,64 @@
 /* ==========================================================================
-   Monograph — Design Tokens
-   Single source of truth for color, type, space, motion. See DESIGN.md §2–§5.
-   Light = "Paper" (default, respects prefers-color-scheme).
-   Dark  = "Nocturne" — also the forced "Plate" palette for /photography.
+   Design tokens — single source of truth for color, type, space, motion.
+   See DESIGN.md §2–§5.
+
+   Color follows a 70 / 20 / 10 split (2026-12 redesign, palette "B · teal"):
+     70%  --paper            white page ground
+     20%  --heading, --band,  deep slate-teal for the name, headings and the
+          --footer-bg         footer band; a pale teal-gray band behind the hero
+     10%  --accent           teal — ONLY for things a reader should click or
+                             notice first: links, the primary button, the
+                             "now" status, the award tag, focus.
+   Keep the accent scarce: if a new element is neither clickable nor the one
+   thing on its screen that matters most, it does not get --accent.
+
+   Light = default (respects prefers-color-scheme).
+   Dark  = also the forced gallery palette for /photography.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* --- Color: Paper (light) --- */
-  --paper: #fbfbf9;       /* page background — warm near-white book stock */
-  --surface: #ffffff;     /* raised cards / image mats */
-  --ink: #1a1a17;         /* primary text — warm near-black (~15:1) */
-  --muted: #57564f;       /* secondary text (~7:1) */
-  --faint: #737067;       /* captions, metadata (~4.8:1) */
-  --line: #e6e5de;        /* 1px hairlines, rules, image frames */
-  --accent: #2e4fd4;      /* Cobalt — links, focus, eyebrows (~6:1) */
-  --accent-press: #2038b0;/* hover / active */
-  --accent-soft: #eaeefc; /* accent tint backgrounds / active nav */
-  --mat: #ffffff;         /* pure-white photo mat (fidelity over warm paper) */
-  --focus: #2e4fd4;       /* focus ring */
-  --shadow-card: 0 1px 2px rgba(20, 20, 18, 0.04), 0 6px 20px rgba(20, 20, 18, 0.06);
+  /* --- Color: light --- (contrast vs --paper; all AA, checked 2026-12-12) */
+  --paper: #ffffff;        /* page ground (70%) */
+  --band: #f1f5f4;         /* pale teal-gray band behind the hero (20%) */
+  --surface: #ffffff;      /* raised surfaces, image mats */
+  --ink: #1e2526;          /* body text (15.6:1) */
+  --heading: #1d3436;      /* name, headings, wordmark (13.2:1) (20%) */
+  --muted: #4a5557;        /* secondary text (7.7:1) */
+  --faint: #5c6869;        /* captions, dates, metadata (5.8:1; 5.3:1 on --band) */
+  --line: #dfe6e5;         /* 1px hairlines and rules */
+  --accent: #0f766e;       /* teal — links, primary button, focus (5.5:1) (10%) */
+  --accent-press: #0b5d57; /* hover / active (7.7:1) */
+  --accent-soft: #e0f0ed;  /* tint behind the status pill and award tag (accent on it 4.7:1) */
+  --on-accent: #ffffff;    /* text on an --accent fill (5.5:1) */
+  --footer-bg: #1d3436;    /* footer band = the secondary color */
+  --footer-ink: #e4eceb;   /* (11.0:1 on --footer-bg) */
+  --footer-muted: #a3b5b3; /* (6.2:1 on --footer-bg) */
+  --mat: #ffffff;          /* photo mat in the gallery */
+  --focus: #0f766e;        /* focus ring */
+  --shadow-card: none;
 
   /* --- Shared (theme-independent) --- */
-  --lightbox-backdrop: rgba(10, 10, 9, 0.97);
-  --radius: 2px;
+  --lightbox-backdrop: rgba(8, 12, 11, 0.97);
+  --radius: 4px;
+  --radius-btn: 6px;
 
-  /* --- Type families --- */
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* --- Type families: one sans for everything; mono only for code --- */
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* --- Type scale (fluid, mobile-first; root 16px, body 18px) --- */
-  --fs-display: clamp(2.5rem, 6vw, 4.5rem);
-  --fs-h1: clamp(2rem, 4vw, 3rem);
-  --fs-h2: clamp(1.5rem, 2.5vw, 2rem);
-  --fs-h3: 1.25rem;
-  --fs-lede: 1.25rem;
-  --fs-body: 1.125rem;
+  /* --- Type scale (fluid, mobile-first; root 16px, body 17px) --- */
+  --fs-display: clamp(2rem, 4.5vw, 2.75rem);
+  --fs-h1: clamp(1.875rem, 3.5vw, 2.5rem);
+  --fs-h2: 1.375rem;
+  --fs-h3: 1.0625rem;
+  --fs-lede: 1.125rem;
+  --fs-body: 1.0625rem;
   --fs-ui: 1rem;
   --fs-caption: 0.9375rem;
-  --fs-meta: 0.8125rem;
-  --fs-eyebrow: 0.75rem;
+  --fs-meta: 0.875rem;
+  --fs-eyebrow: 0.8125rem;
   --fs-small: 0.875rem;
 
   /* --- Spacing (8px base, 4px half-step) --- */
@@ -60,7 +77,7 @@
 
   /* --- Containers --- */
   --measure-read: 720px;  /* prose: ~65–72ch */
-  --measure-wide: 1140px; /* overview, lists, CV, gallery index */
+  --measure-wide: 1080px; /* overview, lists, CV, gallery index */
   --page-gutter: var(--space-6);
 
   /* --- Motion --- */
@@ -72,19 +89,25 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* --- Color: Nocturne (dark) — also the gallery "Plate" palette --- */
-  --paper: #141413;       /* warm charcoal (deliberately not pure black) */
-  --surface: #1d1d1b;
-  --ink: #eceae2;         /* warm off-white (~14:1) */
-  --muted: #a4a299;
-  --faint: #83817a;
-  --line: #2c2c28;
-  --accent: #93a8ff;      /* Cobalt (dark) (~7:1) */
-  --accent-press: #b7c4ff;
-  --accent-soft: #1b2340;
-  --mat: #0e0e0d;         /* near-black mat so prints glow */
-  --focus: #93a8ff;
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  /* --- Color: dark — also the gallery palette (contrast vs --paper, all AA) --- */
+  --paper: #121817;        /* teal-tinted charcoal, deliberately not pure black */
+  --band: #18201f;
+  --surface: #18201f;
+  --ink: #e6ecea;          /* (15.0:1) */
+  --heading: #e6ecea;
+  --muted: #a7b4b2;        /* (8.4:1) */
+  --faint: #8e9c9a;        /* (6.3:1) */
+  --line: #26302f;
+  --accent: #5fb8ad;       /* (7.7:1) */
+  --accent-press: #86cdc4;
+  --accent-soft: #173431;  /* (accent on it 5.7:1) */
+  --on-accent: #121817;    /* dark text on the light-teal fill (7.7:1) */
+  --footer-bg: #0b100f;
+  --footer-ink: #e6ecea;
+  --footer-muted: #93a3a1;
+  --mat: #0b100f;          /* near-black mat so prints glow */
+  --focus: #5fb8ad;
+  --shadow-card: none;
 }
 
 @media (max-width: 600px) {

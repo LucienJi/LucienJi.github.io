@@ -1,5 +1,5 @@
 /**
- * Monograph — Content collections (Astro Content Layer API).
+ * Content collections (Astro Content Layer API).
  * Add a paper / photo / job = drop a file in the matching folder. Only photo
  * `alt` is hard-required. See DESIGN.md §11 for the full content model.
  */

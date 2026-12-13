@@ -1,6 +1,6 @@
 ---
 // CopyBibTeX — copies a BibTeX entry to the clipboard, then confirms via Toast.
-// Renders as an inline mono link so it sits naturally in a paper's link row
+// Renders as an inline link so it sits naturally in a paper's link row
 // (PDF · arXiv · Code · Project · BibTeX). Place a single <Toast /> on the page
 // to surface the "Copied ✓" confirmation.
 interface Props {
@@ -73,12 +73,12 @@ const ariaLabel = `Copy ${label} to clipboard`;
     display: inline-flex;
     align-items: center;
     min-height: var(--space-6); /* 24px target */
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-meta);
-    letter-spacing: 0.04em;
+    font-weight: 500;
     color: var(--accent);
     cursor: pointer;
-    /* Cobalt underline draws on hover AND focus (keyboard-equal), matching
+    /* Accent underline draws on hover AND focus (keyboard-equal), matching
        the global .link treatment. */
     background-image: linear-gradient(var(--accent), var(--accent));
     background-position: 0 100%;

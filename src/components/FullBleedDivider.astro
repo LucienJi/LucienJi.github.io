@@ -3,7 +3,7 @@
 // divider between major sections (DESIGN.md §6.21). Use SPARINGLY (home +
 // research). The image is cover-cropped into a bounded editorial band so it
 // reads as a calm divider, never towering on ultrawide nor vanishing on mobile.
-// An optional mono caption sits bottom-left as a small "plate-label" placard.
+// An optional caption sits bottom-left as a small "plate-label" placard.
 //
 //   <FullBleedDivider src="aurora-wide.jpg" alt="Aurora over a frozen lake" />
 //   <FullBleedDivider src="lab-bench.jpg" alt="…" caption="Hokkaido, 2024" />
@@ -14,7 +14,7 @@ interface Props {
   src: string;
   /** REQUIRED. Meaningful description; pass "" only for a purely decorative band. */
   alt: string;
-  /** Optional mono caption, pinned bottom-left as a small plate label. */
+  /** Optional caption, pinned bottom-left as a small plate label. */
   caption?: string;
 }
 const { src, alt, caption } = Astro.props;
@@ -55,9 +55,8 @@ const { src, alt, caption } = Astro.props;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: var(--shadow-card);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-meta);
-    letter-spacing: 0.04em;
     line-height: 1.4;
   }
 </style>

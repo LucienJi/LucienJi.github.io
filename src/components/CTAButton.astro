@@ -32,12 +32,12 @@ const hrefAttr = href ? (ext ? href : withBase(href)) : undefined;
     justify-content: center;
     gap: 0.5em;
     min-height: 44px;
-    padding: 0.7em 1.15em;
+    padding: 0.6em 1.1em;
     border: 1px solid transparent;
-    border-radius: var(--radius);
-    font-family: var(--font-mono);
-    font-size: var(--fs-meta);
-    letter-spacing: 0.04em;
+    border-radius: var(--radius-btn);
+    font-family: var(--font-sans);
+    font-size: var(--fs-ui);
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
     transition:
@@ -46,10 +46,11 @@ const hrefAttr = href ? (ext ? href : withBase(href)) : undefined;
       border-color var(--dur) var(--ease),
       transform var(--dur) var(--ease);
   }
-  .btn--primary { background: var(--accent); color: var(--surface); }
+  .btn--primary { background: var(--accent); color: var(--on-accent); }
   .btn--primary:hover,
-  .btn--primary:focus-visible { background: var(--accent-press); }
-  .btn--ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn--primary:focus-visible { background: var(--accent-press); color: var(--on-accent); }
+  /* Secondary button: not accented (only the primary action spends the accent). */
+  .btn--ghost { background: var(--paper); color: var(--heading); border-color: var(--line); }
   .btn--ghost:hover,
   .btn--ghost:focus-visible { border-color: var(--accent); color: var(--accent); }
   .btn:active { transform: translateY(1px); }

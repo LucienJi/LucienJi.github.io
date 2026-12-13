@@ -1,4 +1,4 @@
-# Personal Website — "Monograph"
+# Personal Website
 
 A fast, accessible personal site for a Robotics + Machine Learning researcher: **research / publications**, a **CV / experience** timeline, a **photography** gallery, and an **about** page. The whole site is treated as one bound volume — a single‑author scholarly study *and* a single‑photographer photo‑book — under one editorial design.
 
@@ -114,7 +114,7 @@ Filenames may repeat across folders (the path disambiguates); a unique bare file
 
 ## Design & customization
 
-- **Colors, type, spacing, motion** are all CSS custom properties in `src/styles/tokens.css` — change them there and the whole site follows. Keep to the one cobalt accent so your photographs provide the color.
+- **Colors, type, spacing, motion** are all CSS custom properties in `src/styles/tokens.css` — change them there and the whole site follows. Keep the teal accent scarce (links, the primary button, the status pill, the award tag) so the page stays calm and the photographs provide the color; see DESIGN.md §2 for the 70/20/10 split.
 - **Fonts** are self‑hosted (Newsreader, IBM Plex Mono, Inter) via Fontsource and imported in `src/layouts/BaseLayout.astro`.
 - **The design rationale and rules** (the "why") are in [`DESIGN.md`](./DESIGN.md).
 

@@ -2,7 +2,7 @@
 /**
  * /notes — Notes index (DESIGN.md §7.8).
  *
- * A reverse-chronological list of writing: a mono date kicker + serif title +
+ * A reverse-chronological list of writing: a date kicker + title +
  * summary, set in the calm 720px reading column. Drafts are skipped; when there
  * is nothing to show, a single calm line stands in.
  *
@@ -20,7 +20,7 @@ const notes = (await getCollection("notes", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 
-// Mono date grammar. Format in UTC so a "2026-01-15" frontmatter date never
+// Date grammar. Format in UTC so a "2026-01-15" frontmatter date never
 // drifts a day across timezones; keep an ISO value on the <time> element.
 const formatDate = (d: Date): string =>
   d.toLocaleDateString("en-US", {
@@ -38,7 +38,7 @@ const isoDate = (d: Date): string => d.toISOString().slice(0, 10);
 >
   <section class="section wrap-read">
     <header class="notes-head">
-      <Eyebrow>§ NOTES</Eyebrow>
+      <Eyebrow>Notes</Eyebrow>
       <h1 class="notes-head__title">Notes</h1>
       {
         notes.length > 0 && (
@@ -101,17 +101,15 @@ const isoDate = (d: Date): string => d.toISOString().slice(0, 10);
     border-bottom: 1px solid var(--line);
   }
 
-  /* Mono date kicker (the marginalia voice, stacked above the title). */
+  /* Date kicker (the marginalia voice, stacked above the title). */
   .note__date {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-meta);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     font-variant-numeric: tabular-nums;
     color: var(--faint);
   }
 
-  /* Serif title — the row's voice. */
+  /* Title — the row's voice. */
   .note__title {
     margin-top: var(--space-2);
     font-size: var(--fs-h3);

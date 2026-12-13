@@ -1,7 +1,7 @@
 ---
 // TwoWaysOfSeeing — the home "bridge" module (DESIGN.md §6.20 / §7.1 step 4).
 // One research figure beside one photograph in IDENTICAL keyline frames, sharing
-// the SAME mono caption grammar, tied together by one serif line of copy.
+// the SAME caption grammar, tied together by one line of copy.
 // Side-by-side on desktop, stacked on mobile. The shared frame is what makes a
 // figure's metadata rhyme with a photograph's — "two ways of seeing".
 //
@@ -17,15 +17,15 @@ interface Props {
   figure: string;
   /** REQUIRED alt for the research figure. */
   figureAlt: string;
-  /** Optional mono caption below the figure (e.g. "Fig. 12 — …"). */
+  /** Optional caption below the figure (e.g. "Fig. 12 — …"). */
   figureCaption?: string;
   /** Photograph BASENAME (src/assets/**). */
   photo: string;
   /** REQUIRED alt for the photograph. */
   photoAlt: string;
-  /** Optional mono caption below the photo (e.g. "Plate VII — Kyoto, 2024"). */
+  /** Optional caption below the photo (e.g. "Plate VII — Kyoto, 2024"). */
   photoCaption?: string;
-  /** The bridging serif line of copy. */
+  /** The bridging line of copy. */
   line?: string;
 }
 const {
@@ -68,7 +68,7 @@ const sizes = "(min-width: 1140px) 540px, (min-width: 768px) 46vw, 100vw";
   .tws__line {
     max-width: var(--measure-read);
     margin-bottom: var(--space-8);
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: var(--fs-lede);
     font-weight: 500;
     line-height: 1.4;
@@ -89,12 +89,11 @@ const sizes = "(min-width: 1140px) 540px, (min-width: 768px) 46vw, 100vw";
     }
   }
 
-  /* Same mono caption grammar for figure AND photo (venue/year ≡ place/year). */
+  /* Same caption grammar for figure AND photo (venue/year ≡ place/year). */
   .tws__caption {
     margin-top: var(--space-3);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-meta);
-    letter-spacing: 0.04em;
     line-height: 1.4;
     color: var(--faint);
   }

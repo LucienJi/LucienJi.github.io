@@ -4,8 +4,8 @@
  *
  * Groups `timeline` collection entries into Education / Industry & Internships /
  * Service & Teaching / Awards (in that order; only non-empty groups render),
- * each introduced by a mono subhead. Within a group, entries sort by `start`
- * descending. Each row is a `.spread`: mono date range in the `.rail`,
+ * each introduced by a subhead. Within a group, entries sort by `start`
+ * descending. Each row is a `.spread`: date range in the `.rail`,
  * role/org/location/summary in the `.main` (see TimelineEntry).
  */
 import type { CollectionEntry } from "astro:content";
@@ -65,15 +65,13 @@ const Heading = headingLevel;
     margin-top: var(--space-16);
   }
 
-  /* Mono group subhead — overrides the global serif heading styling. */
+  /* Group subhead ("Education", "Awards"…) — same look as SectionMarker:
+     heading color over a 2px rule. */
   .timeline__subhead {
-    font-family: var(--font-mono);
-    font-size: var(--fs-meta);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    line-height: 1.3;
-    color: var(--muted);
+    font-size: var(--fs-h2);
+    color: var(--heading);
+    padding-bottom: var(--space-2);
+    border-bottom: 2px solid var(--heading);
     margin-bottom: var(--space-6);
   }
 

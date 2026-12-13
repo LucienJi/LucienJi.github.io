@@ -1,5 +1,5 @@
 /**
- * Monograph — Central site configuration.
+ * Central site configuration.
  * ────────────────────────────────────────────────────────────────────────
  * This is the ONE file most edits start from. Masthead, Colophon, Hero,
  * ContactBlock and SEO all read from here. Replace every {PLACEHOLDER}.

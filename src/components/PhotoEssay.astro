@@ -3,7 +3,7 @@
 // (DESIGN.md §6.17 / §7.5 / §7.6 / §8.2). It renders:
 //
 //   1. A series HEADER in the margin-rail "spread": a roman folio + a "Series"
-//      kicker + mono meta "location · year · N frames" in the rail; the title
+//      kicker + meta "location · year · N frames" in the rail; the title
 //      and intro paragraph in the reading column.
 //   2. An aspect-respecting SEQUENCE driven by each photo's `span`:
 //        • span "full"  → a full-bleed single plate (immersive, edge-to-edge)
@@ -172,20 +172,18 @@ flush();
     flex-direction: column;
     gap: var(--space-2);
   }
-  /* Roman folio: a large mono numeral that reads as a plate-section marker. */
+  /* Roman folio: a large numeral that reads as a plate-section marker. */
   .pe__roman {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-h2);
     font-weight: 500;
     line-height: 1;
     color: var(--ink);
   }
   .pe__kicker {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-eyebrow);
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
     color: var(--faint);
   }
   .pe__meta {

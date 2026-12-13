@@ -1,44 +1,56 @@
 ---
+// A section heading: the label in the heading color over a 2px rule, with an
+// optional link on the right (pass it in the default slot), e.g.
+//
+//   <SectionMarker label="Selected research" id="home-research">
+//     <a href="/research">All publications →</a>
+//   </SectionMarker>
+//
+// It renders a real heading element (`as`, default h2), so pages no longer need
+// a visually-hidden <h2> next to it. `id` goes on the heading, for a section's
+// aria-labelledby. (Before 2026-12 this drew a "§01 SELECTED RESEARCH" mono
+// marker; the numbering was dropped as decoration.)
 interface Props {
-  number: string | number;
   label: string;
   id?: string;
+  as?: "h2" | "h3";
   class?: string;
 }
-const { number, label, id, class: className = "" } = Astro.props;
-const nn = String(number).padStart(2, "0");
+const { label, id, as: Heading = "h2", class: className = "" } = Astro.props;
+const hasAside = Astro.slots.has("default");
 ---
 
-<div class={`section-marker ${className}`} id={id}>
-  <span class="section-marker__no">§{nn}</span>
-  <span class="section-marker__label">{label}</span>
-  <span class="section-marker__rule" aria-hidden="true"></span>
+<div class={`section-head ${className}`}>
+  <Heading class="section-head__title" id={id}>{label}</Heading>
+  {hasAside && <div class="section-head__aside"><slot /></div>}
 </div>
 
 <style>
-  .section-marker {
+  .section-head {
     display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    margin-bottom: var(--space-8);
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding-bottom: var(--space-2);
+    border-bottom: 2px solid var(--heading);
+    margin-bottom: var(--space-2);
   }
-  .section-marker__no {
-    font-family: var(--font-mono);
-    font-size: var(--fs-meta);
-    letter-spacing: 0.06em;
+  .section-head__title {
+    font-size: var(--fs-h2);
+    color: var(--heading);
+  }
+  .section-head__aside {
+    font-size: var(--fs-ui);
+    font-weight: 600;
+  }
+  .section-head__aside :global(a) {
     color: var(--accent);
+    text-decoration: none;
   }
-  .section-marker__label {
-    font-family: var(--font-mono);
-    font-size: var(--fs-eyebrow);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .section-marker__rule {
-    flex: 1;
-    height: 1px;
-    background: var(--line);
+  .section-head__aside :global(a:hover),
+  .section-head__aside :global(a:focus-visible) {
+    color: var(--accent-press);
+    text-decoration: underline;
   }
 </style>

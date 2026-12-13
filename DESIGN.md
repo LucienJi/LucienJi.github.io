@@ -1,4 +1,14 @@
-# Monograph — Final Design Specification
+# Personal site — Design Specification
+
+> **2026-12 redesign — read this first.** Feedback on the original "Monograph" look was that it was too ornate and the colors were not professional enough. The redesign keeps all content and the site's structure, and changes the look:
+>
+> - **Color follows a 70 / 20 / 10 split** (palette "teal", §2): 70% white ground; 20% a deep slate-teal for the name, headings and the footer band, plus a pale teal-gray band behind the hero; 10% teal accent, **only** for things a reader should click or notice first (links, the primary button, the "now" status pill, the award tag, focus). The old warm paper + cobalt palette is retired.
+> - **One typeface** (Inter) for everything (§3); a system monospace only for code. Newsreader and IBM Plex Mono are no longer loaded.
+> - **Decorations removed:** `§01` section numbers, `§ …` eyebrows, `Fig. 01` captions, the drop cap, uppercase tracked mono labels, framed and shadowed paper cards (now plain rows with hairlines), the home full-bleed photo band and the sideways photo strip (now a grid), and the numbered folios on /research.
+> - **Home (§7.1):** the hero is portrait + name + one-line role + the About paragraph + status + two buttons + contacts, on the pale band. The About section at the bottom of the home is gone (its paragraph moved up).
+>
+> Sections §2, §3 and §7.1 below describe the new system. Elsewhere, older text that mentions mono labels, `§` markers, `Fig.`/`Plate` grammar on the light pages, card shadows, cobalt or Newsreader is historical; the gallery (/photography: dark palette, matted prints, plate captions, photo-essays) keeps its structure and only takes the new colors and type.
+
 
 > A personal homepage for a Robotics + Machine Learning PhD student that makes **research credibility** and **photography** shine *at once*, by treating the whole site as a single *monograph*: a single-author scholarly study **and** a single-photographer photo-book, bound under one editorial discipline.
 
@@ -51,108 +61,87 @@ The following jury-highlighted ideas are **grafted in** (each cited by ≥2 juro
 
 ## 2. Color system
 
-Warm-tinted paper/ink (never pure `#FFF`/`#000`) is the brand signature. **One** chromatic accent: Cobalt. All pairs meet WCAG AA (≥4.5:1 body, ≥3:1 large/UI). Implement as CSS custom properties; switch by `:root` / `[data-theme="dark"]`.
+**The 70 / 20 / 10 rule.** Color is split by *area*, not by the number of colors:
 
-### 2.1 Light theme — "Paper" (default, respects `prefers-color-scheme`)
+| Share | Role | Tokens | Where |
+|---|---|---|---|
+| 70% | Dominant: sets the tone, lets content stand out | `--paper` | page ground |
+| 20% | Secondary: gives the page structure | `--heading`, `--band`, `--footer-bg` | name, headings, section rules, hero band, footer band |
+| 10% | Accent: says "look here / click here" | `--accent`, `--accent-soft` | links, primary button, status pill, award tag, focus ring |
 
-| Token | Hex | Role |
+Why it works: the eye goes first to the rarest color. **Keep the accent scarce.** A new element gets `--accent` only if it is clickable or is the one thing on its screen that matters most; everything else uses ink, muted, faint or heading. Photographs still supply all other color.
+
+Implement as CSS custom properties in `src/styles/tokens.css`; switch by `:root` / `[data-theme="dark"]`. The dark palette is also the forced gallery palette for `/photography`.
+
+### 2.1 Light (default, respects `prefers-color-scheme`)
+
+| Token | Hex | Role | Contrast on `--paper` |
+|---|---|---|---|
+| `--paper` | `#FFFFFF` | page ground (70%) | — |
+| `--band` | `#F1F5F4` | pale teal-gray band behind the hero (20%) | — |
+| `--surface` | `#FFFFFF` | raised surfaces, mats | — |
+| `--ink` | `#1E2526` | body text | 15.6:1 |
+| `--heading` | `#1D3436` | name, headings, wordmark, section rules (20%) | 13.2:1 |
+| `--muted` | `#4A5557` | secondary text | 7.7:1 |
+| `--faint` | `#5C6869` | captions, dates, metadata | 5.8:1 (5.3:1 on `--band`) |
+| `--line` | `#DFE6E5` | hairlines | — |
+| `--accent` | `#0F766E` | teal: links, primary button, focus (10%) | 5.5:1 (5.0:1 on `--band`) |
+| `--accent-press` | `#0B5D57` | hover / active | 7.7:1 |
+| `--accent-soft` | `#E0F0ED` | tint behind the status pill and award tag | accent on it 4.7:1 |
+| `--on-accent` | `#FFFFFF` | text on an `--accent` fill | 5.5:1 |
+| `--footer-bg` | `#1D3436` | footer band | — |
+| `--footer-ink` / `--footer-muted` | `#E4ECEB` / `#A3B5B3` | footer text | 11.0:1 / 6.2:1 on `--footer-bg` |
+
+### 2.2 Dark (also the gallery palette)
+
+| Token | Hex | Contrast on `--paper` |
 |---|---|---|
-| `--paper` | `#FBFBF9` | Page background (warm near-white book stock) |
-| `--surface` | `#FFFFFF` | Raised cards / image mats (one step brighter than paper) |
-| `--ink` | `#1A1A17` | Primary text — warm near-black (~15:1 on paper) |
-| `--muted` | `#57564F` | Secondary / de-emphasised text (~7:1) |
-| `--faint` | `#737067` | Captions, metadata, tertiary (~4.8:1) |
-| `--line` | `#E6E5DE` | 1px hairlines, section rules, image frames |
-| `--accent` | `#2E4FD4` | **Cobalt** — links, focus ring, active underline, eyebrows, small icons (~6:1) |
-| `--accent-press` | `#2038B0` | Hover/active darker state |
-| `--accent-soft` | `#EAEEFC` | Accent tint for hover backgrounds / active nav |
-| `--mat` | `#FFFFFF` | Pure-white photo mat (color fidelity over warm paper) |
-| `--focus` | `#2E4FD4` | Focus ring (2px solid, 2px offset) |
+| `--paper` | `#121817` (teal-tinted charcoal, not pure black) | — |
+| `--band` / `--surface` | `#18201F` | — |
+| `--ink` / `--heading` | `#E6ECEA` | 15.0:1 |
+| `--muted` | `#A7B4B2` | 8.4:1 |
+| `--faint` | `#8E9C9A` | 6.3:1 |
+| `--line` | `#26302F` | — |
+| `--accent` | `#5FB8AD` | 7.7:1 |
+| `--accent-press` | `#86CDC4` | 9.9:1 |
+| `--accent-soft` | `#173431` | accent on it 5.7:1 |
+| `--on-accent` | `#121817` (dark text on the light-teal fill) | 7.7:1 |
+| `--footer-bg` | `#0B100F` | — |
+| `--mat` | `#0B100F` (near-black mat so prints glow) | — |
 
-### 2.2 Dark theme — "Nocturne" (also the **Plate / gallery** palette)
+### 2.3 Contrast rule
 
-| Token | Hex | Role |
-|---|---|---|
-| `--paper` | `#141413` | Page background — warm charcoal (deliberately not pure black) |
-| `--surface` | `#1D1D1B` | Raised cards / image mats |
-| `--ink` | `#ECEAE2` | Primary text — warm off-white (~14:1) |
-| `--muted` | `#A4A299` | Secondary text |
-| `--faint` | `#83817A` | Captions, metadata |
-| `--line` | `#2C2C28` | Hairlines / image frames |
-| `--accent` | `#93A8FF` | Cobalt (dark) — links, focus, underline (~7:1 on `--paper`) |
-| `--accent-press` | `#B7C4FF` | Hover/active lighter state |
-| `--accent-soft` | `#1B2340` | Accent tint backgrounds |
-| `--mat` | `#0E0E0D` | Near-black photo mat so prints glow |
-| `--focus` | `#93A8FF` | Focus ring |
-
-### 2.3 Shared (theme-independent)
-
-| Token | Value | Role |
-|---|---|---|
-| `--lightbox-backdrop` | `rgba(10, 10, 9, 0.97)` | Lightbox dim (always dark, both themes) |
-| `--shadow-card` | `0 1px 2px rgba(20,20,18,.04), 0 6px 20px rgba(20,20,18,.06)` | Soft card lift (light) |
-| `--shadow-card-dark` | `0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35)` | Card lift (dark/plate) |
-
-### 2.4 Contrast verification (must hold after any tweak)
-
-| Pair | Ratio | Standard |
-|---|---|---|
-| `--ink` on `--paper` (light) | ~15:1 | AAA |
-| `--muted` on `--paper` (light) | ~7:1 | AA body |
-| `--faint` on `--paper` (light) | ~4.7-4.8:1 | AA body (borderline — never go lighter) |
-| `--accent` on `--paper` (light) | ~6:1 | AA body |
-| `--ink` on `--paper` (dark) | ~14:1 | AAA |
-| `--muted` on `--paper` (dark) | ~7:1 | AA body |
-| `--accent` on `--paper` (dark) | ~7:1 | AA body |
-
-> **Rule:** Any *new* color pairing introduced by an implementer must be re-checked to AA before merge.
+All pairs above were checked on 2026-12-12 (WCAG relative luminance). **Any new pairing must be re-checked to AA (4.5:1 text, 3:1 large text / UI) before merge.**
 
 ---
 
 ## 3. Typography
 
-Three families, three crisp roles. Discipline protects the "fast" goal (per jury): **self-host subset variable WOFF2, preload only the two primary faces, `font-display: swap`, cap weights**.
+**One family: Inter** (variable, self-hosted via `@fontsource-variable/inter`). A system monospace (`--font-mono`) is used only for code. Hierarchy comes from size and weight, never from a second display face, uppercase tracking or monospace labels.
 
-### 3.1 Families & roles
-
-| Family | Role | Weights | Notes |
-|---|---|---|---|
-| **Newsreader** (variable, optical) | The *voice* — name/hero, ALL headings, long-form prose (bio, abstracts, notes), blockquotes, photo captions (italic) | 400, 500, 600; italic 400 | Carries scholarship + "monograph/book" feel. Optical sizing ON; large `opsz` on display. |
-| **IBM Plex Mono** | The *instrument* — section numbers (`§01`), venue tags, dates, figure/plate labels (`Fig. 03`, `Plate IV`), eyebrows, nav, buttons, EXIF, footer | 400, 500 | UPPERCASE with 0.08–0.12em tracking at small sizes. Reads as code / lab-notebook / arXiv. |
-| **Inter** (variable) | Quiet *utility* only — dense tables, fine print, form fields | 400, 500 | The least-seen face; never used for headings or prose. |
-
-**Delivery:** Preload **Newsreader** + **IBM Plex Mono** only. Load Inter normally. Self-host via Fontsource (`@fontsource-variable/newsreader`, `@fontsource/ibm-plex-mono`, `@fontsource-variable/inter`) or download the subset WOFF2 from the Google Fonts CSS2 URLs in §13. Subset to Latin. Target total font payload **< 100 KB**.
-
-**Font stacks (CSS variables):**
 ```css
---font-serif: "Newsreader", Georgia, "Times New Roman", serif;
---font-mono:  "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
---font-sans:  "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+--font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 ```
 
-### 3.2 Type scale (fluid, mobile-first; root = 16px, body = 18px)
+### 3.1 Type scale (root 16px, body 17px)
 
-Base body 18px at leading 1.7; modular ratio ~1.25 (mobile) → ~1.333 (desktop) via `clamp()`.
+| Role | Token / size | Weight | Color |
+|---|---|---|---|
+| Name in hero | `--fs-display` `clamp(2rem, 4.5vw, 2.75rem)` | 700, −0.02em | `--heading` |
+| H1 (page title) | `--fs-h1` `clamp(1.875rem, 3.5vw, 2.5rem)` | 700, −0.02em | `--heading` |
+| H2 (section, with a 2px `--heading` rule under it) | `--fs-h2` `1.375rem` | 700 | `--heading` |
+| H3 (paper title, CV role) | `--fs-h3` `1.0625rem` | 600 | `--ink` |
+| Body / prose | `--fs-body` `1.0625rem`, leading 1.65 | 400 | `--ink` |
+| UI text, nav | `--fs-ui` `1rem` / `--fs-caption` `0.9375rem` | 400–600 | `--ink` / `--muted` |
+| Authors, captions | `--fs-caption` `0.9375rem` | 400 | `--muted` |
+| Meta (venue, dates, links) | `--fs-meta` `0.875rem` | 400–600 | `--faint` / `--heading` / `--accent` |
 
-| Role | Size | Line-height | Family / weight | Tracking |
-|---|---|---|---|---|
-| Display (name / hero) | `clamp(2.5rem, 6vw, 4.5rem)` | 1.05 | Newsreader 500 | -0.01em |
-| H1 (page title) | `clamp(2rem, 4vw, 3rem)` | 1.1 | Newsreader 500 | -0.005em |
-| H2 (section) | `clamp(1.5rem, 2.5vw, 2rem)` | 1.15 | Newsreader 600 | 0 |
-| H3 | `1.25rem` (20px) | 1.3 | Newsreader 600 | 0 |
-| Lede / standfirst | `1.25rem` (20px) | 1.6 | Newsreader 400 | 0 |
-| Body (prose) | `1.125rem` (18px) | 1.7 | Newsreader 400 | 0 |
-| Body (UI / dense) | `1rem` (16px) | 1.6 | Inter 400 | 0 |
-| Caption | `0.9375rem` (15px) | 1.5 | Newsreader italic 400 | 0 |
-| Meta (mono) | `0.8125rem` (13px) | 1.4 | IBM Plex Mono 400 | 0.04em |
-| Eyebrow / label (mono) | `0.75rem` (12px) | 1.3 | IBM Plex Mono 500, UPPERCASE | 0.1em |
-| Small / fine (Inter) | `0.875rem` (14px) | 1.5 | Inter 400 | 0 |
+### 3.2 Measure & rhythm
 
-### 3.3 Measure & rhythm
-
-- **Prose capped at 65–72ch (~720px).** Metadata lives in the margin rail, not inline.
-- Headings may run wider (to ~30ch) for tension against the body.
-- OpenType: old-style figures in prose; tabular figures in the CV timeline.
+- Prose capped at ~720px (`--measure-read`); lists and grids at 1080px (`--measure-wide`).
+- Tabular figures in the CV date rail.
+- No uppercase labels, no letter-spaced small caps.
 
 ---
 
@@ -273,26 +262,23 @@ Single column. Margin-rail labels **stack above** their content as inline mono k
 
 > Placeholders (`{NAME}`, `{UNIVERSITY}`, `{LAB}`, `{ADVISOR}`, thesis line, NOW line, socials) all resolve from `src/data/site.ts`.
 
-### 7.1 `/` — Home (Title Page)
+### 7.1 `/` — Home
 
-Purpose: 60-second orientation for advisors, collaborators, recruiters; routes to depth.
+Purpose: 60-second orientation for advisors, collaborators, recruiters; routes to depth. The hero alone should answer "who is this and what are they looking for".
 
-1. **Masthead** — hairline bar: wordmark `{NAME}` (mono small-caps) left; nav + theme toggle right; 1px rule.
-2. **Hero** (calm field of whitespace, flush-left):
-   - Mono cobalt **Eyebrow**: `§ ROBOT LEARNING · MACHINE LEARNING — PhD CANDIDATE, {UNIVERSITY}`
-   - **Name** in Newsreader 500 at display size, tight 1.05 leading.
-   - **Thesis** — two lines of Newsreader (the only truly "warm" line): e.g. *"I teach robots to learn from interaction — turning messy real-world data into behavior you can trust."*
-   - **`NowStatus`** line (honest): `NOW — Seeking summer 2026 internships`.
-   - **Dual CTAs:** `Read the research →` (primary cobalt) · `See the photographs →` (ghost). Below them, a mono link row: `Email · Scholar · GitHub · LinkedIn · CV ↧` (cobalt underline draws on hover/focus).
-   - **Hero plate** (right on desktop / below on mobile): ONE matted photograph — pure-white `--mat`, 1px keyline frame, mono caption `Fig. 01 — {place}, {year}`. Cross-fades through ~3 `selected` plates every ~6s; **frozen** under `prefers-reduced-motion`. *No overlays on the image.*
-3. **`§01 — SELECTED RESEARCH`** — 3–4 `PaperCard`s (from `selected: true`), each with a margin one-liner. Ends with `All publications →`.
-4. **`TwoWaysOfSeeing`** bridge — research figure | photograph in identical frames.
-5. **`FullBleedDivider`** — one photographic band.
-6. **`§02 — SELECTED PHOTOGRAPHS`** — curated full-bleed scroll-snap strip (~6 `selected` plates) + `View all photographs →`. Keeps the home calm.
-7. **`§03 — ABOUT`** — short bio teaser (2–3 sentences) + `ContactBlock` + `Read more about me →`.
-8. **Colophon** footer.
+1. **Masthead** — white bar with a hairline: the name in `--heading` 700 left; nav (`Research · CV · Photography · About`) + theme toggle right. The current page is marked by weight and a 2px `--accent` underline.
+2. **Hero** on the `--band` color, with a hairline under it:
+   - **Portrait** left (the About entry's `portrait`, ~220px wide, rounded corners, no mat); stacks above the text on narrow screens.
+   - **Name** (the page's only `<h1>`), then one muted line: `{role}, {university} · {field}`.
+   - **Bio**: the first paragraph of the About note (one source of truth).
+   - **`NowStatus`** pill (`--accent` on `--accent-soft`), only when `site.now` is set.
+   - **Two buttons:** `Read the research →` (primary, accent fill) · `See the photographs →` (secondary, white with a hairline).
+   - **`ContactBlock`** row: Email · Google Scholar · GitHub · CV (PDF).
+3. **Selected research** — section heading with `All publications →` on the right; 3–4 `PaperCard` rows from `selected: true`, a hairline between rows.
+4. **Selected photographs** — section heading with `View all photographs →`; every `selected: true` photo in a grid (3 / 2 / 1 columns), cover-cropped to 3:2, no mat; click opens the Lightbox.
+5. **Footer** — the `--footer-bg` band: name, contact row, "Last revised", copyright.
 
-Content model: auto-curates from `selected: true` entries in `publications` + `photos` plus `site.ts`. Refreshing the home needs **no bespoke editing**.
+Content model: auto-curates from `selected: true` entries in `publications` + `photos`, the About entry and `site.ts`. Refreshing the home needs **no bespoke editing**.
 
 ### 7.2 `/research` — Research (The Record)
 

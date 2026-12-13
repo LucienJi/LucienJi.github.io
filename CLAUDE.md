@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A personal website for a Robotics + Machine Learning PhD student — research, CV, a photography gallery, and an about page. Built with **Astro 7 (static output)**, deployed to **GitHub Pages**. The visual system is called **"Monograph"** and its full, authoritative spec lives in **`DESIGN.md`** at the repo root — read it before making design changes.
+A personal website for a Robotics + Machine Learning PhD student — research, CV, a photography gallery, and an about page. Built with **Astro 7 (static output)**, deployed to **GitHub Pages**. The full, authoritative design spec lives in **`DESIGN.md`** at the repo root — read it before making design changes (start with its 2026-12 redesign note: 70/20/10 teal palette, one typeface, no decorative labels).
 
 ## Commands
 
@@ -29,9 +29,9 @@ There is no test suite; `npm run check` + `npm run build` are the gates. Node is
 
 **GitHub Pages base path.** Internal links and asset paths must be base-aware. Always wrap internal hrefs with `withBase()` from `src/lib/url.ts`. Foundation components that take a logical path (`CTAButton`, `Card`, `ContactBlock`, `Masthead`) call `withBase` internally — don't double-wrap. For a **project** Pages site (served from `/<repo>/`), set `base` in `astro.config.mjs` and `url` in `site.ts`; for a user/org site (`<user>.github.io`) keep `base: "/"`.
 
-**Design tokens are the single source of truth.** `src/styles/tokens.css` defines all color/type/space/motion as CSS custom properties (light `:root` + `[data-theme="dark"]`); `src/styles/global.css` holds the reset, element defaults, layout utilities, and `.prose`. Components use `var(--…)` and these utility classes — **no hardcoded colors or magic-number spacing.** There is exactly **one** chromatic accent (cobalt); photographs supply all other color.
+**Design tokens are the single source of truth.** `src/styles/tokens.css` defines all color/type/space/motion as CSS custom properties (light `:root` + `[data-theme="dark"]`); `src/styles/global.css` holds the reset, element defaults, layout utilities, and `.prose`. Components use `var(--…)` and these utility classes — **no hardcoded colors or magic-number spacing.** Color follows a 70/20/10 split (white ground / deep slate-teal headings, hero band and footer / teal accent); the accent is reserved for clickable things and the one most important item on a screen. Photographs supply all other color.
 
-**Composition over bespoke markup.** `components/Card.astro` is a shared "chassis" (hairline frame + shadow + optional mono meta strip) that `PaperCard`, `PhotoPlate`, timeline rows, etc. compose. The "breathing measure" is done with three width utilities — `.wrap-read` (720px prose), `.wrap-wide` (1140px), `.full-bleed` (100vw images) — not a single rigid grid. Path aliases (`@layouts`, `@components`, `@lib`, `@data`, `@styles`) are configured in `tsconfig.json` and resolve in Astro.
+**Composition over bespoke markup.** Papers render as plain rows (`PaperCard`) separated by hairlines; section headings use `SectionMarker` (heading over a 2px rule, optional link on the right). The "breathing measure" is done with three width utilities — `.wrap-read` (720px prose), `.wrap-wide` (1140px), `.full-bleed` (100vw images) — not a single rigid grid. Path aliases (`@layouts`, `@components`, `@lib`, `@data`, `@styles`) are configured in `tsconfig.json` and resolve in Astro.
 
 ## Conventions
 

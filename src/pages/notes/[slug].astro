@@ -4,7 +4,7 @@
  *
  * getStaticPaths builds one page per non-draft note (params.slug = entry.id).
  * The MDX body renders through <Prose> in the 720px reading column, headed by
- * the title (the page's single <h1>), a mono date, and mono tag chips.
+ * the title (the page's single <h1>), a date, and tag chips.
  *
  * Built regardless of `site.features.notes`; that flag only governs nav linking.
  */
@@ -32,7 +32,7 @@ const { entry } = Astro.props;
 const { title, date, summary, tags } = entry.data;
 const { Content } = await render(entry);
 
-// Mono date grammar; UTC-stable display with an ISO value on the <time>.
+// Date grammar; UTC-stable display with an ISO value on the <time>.
 const formatDate = (d: Date): string =>
   d.toLocaleDateString("en-US", {
     year: "numeric",
@@ -87,9 +87,8 @@ const isoDate = (d: Date): string => d.toISOString().slice(0, 10);
   .note-page__back {
     display: inline-block;
     margin-bottom: var(--space-6);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-meta);
-    letter-spacing: 0.04em;
     color: var(--muted);
     text-decoration: none;
     transition: color var(--dur) var(--ease);
@@ -102,7 +101,7 @@ const isoDate = (d: Date): string => d.toISOString().slice(0, 10);
     text-underline-offset: 0.18em;
   }
 
-  /* Date + tags share one mono metadata row. */
+  /* Date + tags share one metadata row. */
   .note-page__meta {
     margin-top: var(--space-4);
     display: flex;
@@ -111,10 +110,8 @@ const isoDate = (d: Date): string => d.toISOString().slice(0, 10);
     gap: var(--space-3) var(--space-4);
   }
   .note-page__date {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--fs-meta);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     font-variant-numeric: tabular-nums;
     color: var(--faint);
   }

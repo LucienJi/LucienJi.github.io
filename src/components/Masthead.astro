@@ -31,13 +31,7 @@ const items = site.nav;
           ))
         }
       </ul>
-      {
-        plateMode ? (
-          <span class="plate-label">§ PLATES — GALLERY DARK</span>
-        ) : (
-          <ThemeToggle />
-        )
-      }
+      {!plateMode && <ThemeToggle />}
     </nav>
   </div>
 </header>
@@ -52,15 +46,14 @@ const items = site.nav;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    padding-block: var(--space-4);
+    padding-block: var(--space-2);
   }
+  /* The name, in the secondary (heading) color — part of the 20%. */
   .wordmark {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: var(--fs-meta);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink);
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+    color: var(--heading);
     text-decoration: none;
     white-space: nowrap;
   }
@@ -79,32 +72,23 @@ const items = site.nav;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding-inline: var(--space-2);
-    font-family: var(--font-mono);
-    font-size: var(--fs-eyebrow);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    padding-inline: var(--space-1);
+    font-size: var(--fs-caption);
+    font-weight: 500;
     color: var(--muted);
     text-decoration: none;
     transition: color var(--dur) var(--ease);
   }
   .nav__link:hover { color: var(--ink); }
-  .nav__link[aria-current="page"] { color: var(--ink); }
+  .nav__link[aria-current="page"] { color: var(--heading); font-weight: 600; }
   .nav__link[aria-current="page"]::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 8px;
-    height: 1px;
+    bottom: 6px;
+    height: 2px;
     background: var(--accent);
-  }
-  .plate-label {
-    font-family: var(--font-mono);
-    font-size: var(--fs-eyebrow);
-    letter-spacing: 0.1em;
-    color: var(--faint);
-    white-space: nowrap;
   }
   @media (max-width: 620px) {
     .masthead__inner { flex-wrap: wrap; }
@@ -115,6 +99,5 @@ const items = site.nav;
       gap: var(--space-4);
     }
     .nav__list { flex-wrap: wrap; gap: var(--space-4); }
-    .wordmark { font-size: var(--fs-eyebrow); }
   }
 </style>

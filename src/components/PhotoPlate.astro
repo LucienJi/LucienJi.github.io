@@ -1,12 +1,12 @@
 ---
-// PhotoPlate — one "hung print": a matted ResponsiveImage + a mono caption,
+// PhotoPlate — one "hung print": a matted ResponsiveImage + a caption,
 // wrapped as a single <button> that triggers the page's Lightbox island
 // (DESIGN.md §6.14 / §8). Compose this inside Gallery / PhotoEssay / the home
 // strip. Photographs are ALWAYS shown clean — no reticles, boxes or telemetry
 // are ever drawn on the image; hover/focus only lifts the plate 2px and shifts
 // its keyline toward the accent.
 //
-// The caption uses the SAME mono "instrument" as research metadata (place/year
+// The caption uses the same small metadata style as research metadata (place/year
 // ≡ venue/year): a primary line plus an optional EXIF marginalia line.
 //
 // Lightbox contract — this button carries, for the single Lightbox instance to
@@ -33,12 +33,15 @@ interface Props {
   sizes?: string;
   /** Eager-load this plate (use for an above-the-fold / LCP plate). */
   priority?: boolean;
+  /** No mat: just the photo with rounded corners (the light home grid). The
+      matted "hung print" stays the gallery's look. */
+  plain?: boolean;
   /** Extra classes on the root <button>. */
   class?: string;
 }
-const { photo, plateLabel, sizes, priority = false, class: className = "" } = Astro.props;
+const { photo, plateLabel, sizes, priority = false, plain = false, class: className = "" } = Astro.props;
 
-// Mono caption grammar — "{place}, {year}" rhymes with a paper's "{venue} {year}".
+// Caption grammar — "{place}, {year}" rhymes with a paper's "{venue} {year}".
 const locYear = [photo.location, photo.year].filter(Boolean).join(", ");
 // Primary line: an explicit plate label wins; else caption — place, year.
 const primaryCaption =
@@ -72,7 +75,7 @@ const large = await getImage({
     <ResponsiveImage
       src={photo.src}
       alt={photo.alt}
-      mat
+      mat={!plain}
       aspect={photo.aspect}
       sizes={sizes}
       priority={priority}
@@ -124,7 +127,7 @@ const large = await getImage({
     border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
   }
 
-  /* Mono caption — the shared "instrument" voice (.meta = mono / small / faint). */
+  /* Caption — the shared "instrument" voice (.meta = small / faint). */
   .plate__caption {
     display: block;
     margin-top: var(--space-3);

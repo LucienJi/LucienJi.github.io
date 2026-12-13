@@ -1,8 +1,8 @@
 ---
 /**
  * 404 — Page not found (DESIGN.md §7.9).
- * Minimal and on-brand: a mono "§ 404 — PAGE NOT FOUND" kicker, one calm
- * serif line, and a single cobalt-underline link back to the home page.
+ * Minimal and on-brand: a "404 — Page not found" label, one calm
+ * line, and a single accent-underline link back to the home page.
  * No gimmicks. One <h1>.
  */
 import BaseLayout from "@layouts/BaseLayout.astro";
@@ -12,7 +12,7 @@ import { withBase } from "@lib/url";
 
 <BaseLayout title="404" description="Page not found.">
   <section class="section wrap-read not-found">
-    <Eyebrow>§ 404 — Page not found</Eyebrow>
+    <Eyebrow>404 — Page not found</Eyebrow>
     <h1 class="not-found__line">The page you’re looking for could not be found.</h1>
     <p class="meta not-found__back">
       <a class="link" href={withBase("/")}>Return home →</a>

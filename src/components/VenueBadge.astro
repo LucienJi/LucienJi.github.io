@@ -1,12 +1,12 @@
 ---
 /**
- * VenueBadge — a mono publication chip, e.g. `CoRL 2025`.
+ * VenueBadge — the publication venue as plain text, e.g. `CoRL 2025`.
  *
  * Composes design tokens only; never modifies the foundation.
  * - Visible content is `venue` + optional `year` (the "CoRL 2025" chip).
  * - `type` enriches the screen-reader announcement (e.g. "…, workshop paper")
  *   and is mirrored to `data-type` as a downstream styling/filter hook.
- * - `award`, when present, renders as a small cobalt sub-tag.
+ * - `award`, when present, renders as a small accent sub-tag.
  */
 type PubType = "conference" | "journal" | "workshop" | "preprint" | "thesis";
 
@@ -52,34 +52,23 @@ const venueText = year ? `${venue} ${year}` : venue;
     display: inline-flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: var(--space-2) var(--space-3);
   }
-
-  /* Neutral mono chip — never spends the cobalt accent (reserved for the award). */
+  /* The venue as plain text in the heading color (secondary, not accent). */
   .venue__chip {
     display: inline-flex;
     align-items: center;
-    padding: var(--space-1) var(--space-2);
-    font-family: var(--font-mono);
     font-size: var(--fs-meta);
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    white-space: nowrap;
+    font-weight: 600;
+    color: var(--heading);
   }
-
-  /* Award sub-tag — the one accented element: cobalt on --accent-soft. */
+  /* Award tag — accent on --accent-soft: one of the few accented things. */
   .venue__award {
     display: inline-flex;
     align-items: center;
-    padding: var(--space-1) var(--space-2);
-    font-family: var(--font-mono);
+    padding: 2px var(--space-2);
     font-size: var(--fs-eyebrow);
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--accent);
     background: var(--accent-soft);
     border-radius: var(--radius);
